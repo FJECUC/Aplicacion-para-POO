@@ -6,7 +6,7 @@ package ulloa_sa;
 
 /**
  *
- * @author USER
+ * @author Fernando Espinoza
  */
 public class main {
 
