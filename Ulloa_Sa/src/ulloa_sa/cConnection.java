@@ -9,8 +9,8 @@ import java.sql.*;
  *
  * @author Fernando Espinoza
  */
-public class AcConnection {
-    public AcConnection(){
+public class cConnection {
+    public cConnection(){
         loadDriver();
     }
     private String url = "jdbc:ucanaccess://C:\\Users\\USER\\Documents\\2026-20\\POO\\Ulloa_SA\\Ulloa_Sa\\Ulloa_SA_DB.accdb";
