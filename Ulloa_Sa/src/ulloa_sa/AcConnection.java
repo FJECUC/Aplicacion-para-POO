@@ -13,7 +13,7 @@ public class AcConnection {
     public AcConnection(){
         loadDriver();
     }
-    private String url = "jdbc:ucanaccess://";
+    private String url = "jdbc:ucanaccess://C:\\Users\\USER\\Documents\\2026-20\\POO\\Ulloa_SA\\Ulloa_Sa\\Ulloa_SA_DB.accdb";
     private String usr = "";
     private String pswd="";
     private Connection con = null;
