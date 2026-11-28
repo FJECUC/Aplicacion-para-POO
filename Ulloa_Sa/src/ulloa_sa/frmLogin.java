@@ -34,6 +34,14 @@ public class frmLogin extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        frmTI = new javax.swing.JFrame();
+        jLabel5 = new javax.swing.JLabel();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        miCerrarSesion = new javax.swing.JMenuItem();
+        jSeparator1 = new javax.swing.JPopupMenu.Separator();
+        miSalir = new javax.swing.JMenuItem();
+        jMenu2 = new javax.swing.JMenu();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         txfUser = new javax.swing.JTextField();
@@ -42,6 +50,44 @@ public class frmLogin extends javax.swing.JFrame {
         btnLogin = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
+
+        jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        jLabel5.setText("Panel: TI");
+
+        jMenu1.setText("File");
+
+        miCerrarSesion.setText("Cerrar sesion");
+        miCerrarSesion.addActionListener(this::miCerrarSesionActionPerformed);
+        jMenu1.add(miCerrarSesion);
+        jMenu1.add(jSeparator1);
+
+        miSalir.setText("Salir");
+        miSalir.addActionListener(this::miSalirActionPerformed);
+        jMenu1.add(miSalir);
+
+        jMenuBar1.add(jMenu1);
+
+        jMenu2.setText("Edit");
+        jMenuBar1.add(jMenu2);
+
+        frmTI.setJMenuBar(jMenuBar1);
+
+        javax.swing.GroupLayout frmTILayout = new javax.swing.GroupLayout(frmTI.getContentPane());
+        frmTI.getContentPane().setLayout(frmTILayout);
+        frmTILayout.setHorizontalGroup(
+            frmTILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(frmTILayout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(269, Short.MAX_VALUE))
+        );
+        frmTILayout.setVerticalGroup(
+            frmTILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, frmTILayout.createSequentialGroup()
+                .addContainerGap(177, Short.MAX_VALUE)
+                .addComponent(jLabel5)
+                .addGap(31, 31, 31))
+        );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
@@ -162,11 +208,28 @@ public class frmLogin extends javax.swing.JFrame {
         }
         //Abrimos la siguiente ventana si se confirma el empleado
         if(band){
-            JOptionPane.showMessageDialog(null,area);
+            switch(area){
+                case "logistica":
+                    
+                    break;
+                case "TI":
+                    this.frmTI.setVisible(true);
+                    this.dispose();
+                    break;
             }
+        }
         
         cn.closeConnection();
     }//GEN-LAST:event_btnLoginActionPerformed
+
+    private void miSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miSalirActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_miSalirActionPerformed
+
+    private void miCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miCerrarSesionActionPerformed
+        this.frmTI.dispose();
+        this.setVisible(true);
+    }//GEN-LAST:event_miCerrarSesionActionPerformed
 
     /**
      * @param args the command line arguments
@@ -195,11 +258,19 @@ public class frmLogin extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnLogin;
+    private javax.swing.JFrame frmTI;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenuBar jMenuBar1;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPopupMenu.Separator jSeparator1;
+    private javax.swing.JMenuItem miCerrarSesion;
+    private javax.swing.JMenuItem miSalir;
     private javax.swing.JTextField txfPassword;
     private javax.swing.JTextField txfUser;
     // End of variables declaration//GEN-END:variables
