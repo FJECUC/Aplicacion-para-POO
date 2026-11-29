@@ -4,7 +4,10 @@
  */
 package ulloa_sa;
 import java.sql.*;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
 /**
  *
  * @author Fernando Espinoza
@@ -23,7 +26,12 @@ public class frmLogin extends javax.swing.JFrame {
     
     private void aditionalConfig(){
         this.setLocationRelativeTo(null);
+        this.frmTI.setLocationRelativeTo(null);
+        this.frmASSolicitar.setLocationRelativeTo(null);
+        this.frmAreaSolicitante.setLocationRelativeTo(null);
     }
+    
+    Sesion sesion_activa = new  Sesion();
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -42,6 +50,65 @@ public class frmLogin extends javax.swing.JFrame {
         jSeparator1 = new javax.swing.JPopupMenu.Separator();
         miSalir = new javax.swing.JMenuItem();
         jMenu2 = new javax.swing.JMenu();
+        frmJefeAdministracion = new javax.swing.JFrame();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        jMenuBar2 = new javax.swing.JMenuBar();
+        jMenu3 = new javax.swing.JMenu();
+        JAmiCerrarSesion = new javax.swing.JMenuItem();
+        jSeparator2 = new javax.swing.JPopupMenu.Separator();
+        JAmiSalir = new javax.swing.JMenuItem();
+        jMenu7 = new javax.swing.JMenu();
+        JAmiSolicitudesPendientes = new javax.swing.JMenuItem();
+        jMenu4 = new javax.swing.JMenu();
+        JAmiOrdenCompra = new javax.swing.JMenuItem();
+        frmAsistenteLogistica = new javax.swing.JFrame();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        jMenuBar3 = new javax.swing.JMenuBar();
+        jMenu5 = new javax.swing.JMenu();
+        ALmiCerrarSesion = new javax.swing.JMenuItem();
+        jSeparator3 = new javax.swing.JPopupMenu.Separator();
+        ALmiSalir = new javax.swing.JMenuItem();
+        jMenu6 = new javax.swing.JMenu();
+        ALmiRecepcionarVerificar = new javax.swing.JMenuItem();
+        frmJASolicitudesPendientes = new javax.swing.JFrame();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        frmAreaSolicitante = new javax.swing.JFrame();
+        lblAreaPanel = new javax.swing.JLabel();
+        jLabel18 = new javax.swing.JLabel();
+        jMenuBar4 = new javax.swing.JMenuBar();
+        jMenu8 = new javax.swing.JMenu();
+        ASmiCerrarSesion = new javax.swing.JMenuItem();
+        jSeparator4 = new javax.swing.JPopupMenu.Separator();
+        ASmiSalir = new javax.swing.JMenuItem();
+        jMenu9 = new javax.swing.JMenu();
+        ASmiCompra = new javax.swing.JMenuItem();
+        frmASSolicitar = new javax.swing.JFrame();
+        txfSolicitante = new javax.swing.JTextField();
+        jLabel10 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+        txfArea = new javax.swing.JTextField();
+        jLabel12 = new javax.swing.JLabel();
+        jLabel13 = new javax.swing.JLabel();
+        txfNSolicitud = new javax.swing.JTextField();
+        jSeparator5 = new javax.swing.JSeparator();
+        cbxProductoInsumo = new javax.swing.JComboBox<>();
+        jLabel14 = new javax.swing.JLabel();
+        jLabel15 = new javax.swing.JLabel();
+        btnSolicitar = new javax.swing.JButton();
+        btnLimpiar = new javax.swing.JButton();
+        btnCancelar = new javax.swing.JButton();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        tbSolicitud = new javax.swing.JTable();
+        jButton1 = new javax.swing.JButton();
+        jLabel16 = new javax.swing.JLabel();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        txaMotivo = new javax.swing.JTextArea();
+        jLabel17 = new javax.swing.JLabel();
+        txfSolicitudFecha = new javax.swing.JTextField();
+        sprCantidad = new javax.swing.JSpinner();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         txfUser = new javax.swing.JTextField();
@@ -50,6 +117,9 @@ public class frmLogin extends javax.swing.JFrame {
         btnLogin = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
+
+        frmTI.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        frmTI.setMinimumSize(new java.awt.Dimension(420, 280));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel5.setText("Panel: TI");
@@ -79,7 +149,7 @@ public class frmLogin extends javax.swing.JFrame {
             .addGroup(frmTILayout.createSequentialGroup()
                 .addGap(17, 17, 17)
                 .addComponent(jLabel5, javax.swing.GroupLayout.PREFERRED_SIZE, 114, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(269, Short.MAX_VALUE))
+                .addContainerGap(288, Short.MAX_VALUE))
         );
         frmTILayout.setVerticalGroup(
             frmTILayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -87,6 +157,292 @@ public class frmLogin extends javax.swing.JFrame {
                 .addContainerGap(177, Short.MAX_VALUE)
                 .addComponent(jLabel5)
                 .addGap(31, 31, 31))
+        );
+
+        frmJefeAdministracion.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        frmJefeAdministracion.setMinimumSize(new java.awt.Dimension(500, 300));
+        frmJefeAdministracion.getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel7.setText("Panel: Jefe de Administración");
+        frmJefeAdministracion.getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 206, 510, 50));
+        frmJefeAdministracion.getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 540, 280));
+
+        jMenu3.setText("Sesión");
+
+        JAmiCerrarSesion.setText("Cerrar sesión");
+        JAmiCerrarSesion.addActionListener(this::JAmiCerrarSesionActionPerformed);
+        jMenu3.add(JAmiCerrarSesion);
+        jMenu3.add(jSeparator2);
+
+        JAmiSalir.setText("Salir");
+        jMenu3.add(JAmiSalir);
+
+        jMenuBar2.add(jMenu3);
+
+        jMenu7.setText("Solicitudes");
+
+        JAmiSolicitudesPendientes.setText("Pendientes");
+        jMenu7.add(JAmiSolicitudesPendientes);
+
+        jMenuBar2.add(jMenu7);
+
+        jMenu4.setText("Generar");
+
+        JAmiOrdenCompra.setText("Orden de compra");
+        jMenu4.add(JAmiOrdenCompra);
+
+        jMenuBar2.add(jMenu4);
+
+        frmJefeAdministracion.setJMenuBar(jMenuBar2);
+
+        frmAsistenteLogistica.setMinimumSize(new java.awt.Dimension(500, 300));
+        frmAsistenteLogistica.getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        frmAsistenteLogistica.getContentPane().add(jLabel8, new org.netbeans.lib.awtextra.AbsoluteConstraints(-2, -4, 500, 280));
+
+        jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel9.setText("Panel: Asistente de logistica / Almacén");
+        frmAsistenteLogistica.getContentPane().add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(14, 202, 470, 60));
+
+        jMenu5.setText("Sesión");
+
+        ALmiCerrarSesion.setText("Cerrar sesión");
+        ALmiCerrarSesion.addActionListener(this::ALmiCerrarSesionActionPerformed);
+        jMenu5.add(ALmiCerrarSesion);
+        jMenu5.add(jSeparator3);
+
+        ALmiSalir.setText("Salir");
+        ALmiSalir.addActionListener(this::ALmiSalirActionPerformed);
+        jMenu5.add(ALmiSalir);
+
+        jMenuBar3.add(jMenu5);
+
+        jMenu6.setText("Almacén");
+
+        ALmiRecepcionarVerificar.setText("Recepcionar y verificar");
+        jMenu6.add(ALmiRecepcionarVerificar);
+
+        jMenuBar3.add(jMenu6);
+
+        frmAsistenteLogistica.setJMenuBar(jMenuBar3);
+
+        frmJASolicitudesPendientes.setMinimumSize(new java.awt.Dimension(500, 300));
+        frmJASolicitudesPendientes.getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        frmJASolicitudesPendientes.getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 260, 250));
+
+        frmAreaSolicitante.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        frmAreaSolicitante.setMinimumSize(new java.awt.Dimension(500, 300));
+        frmAreaSolicitante.setResizable(false);
+        frmAreaSolicitante.getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        lblAreaPanel.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        lblAreaPanel.setText("Panel: \"Area\"");
+        frmAreaSolicitante.getContentPane().add(lblAreaPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 170, 480, 50));
+        frmAreaSolicitante.getContentPane().add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 500, 230));
+
+        jMenu8.setText("Sesión");
+
+        ASmiCerrarSesion.setText("Cerrar sesión");
+        ASmiCerrarSesion.addActionListener(this::ASmiCerrarSesionActionPerformed);
+        jMenu8.add(ASmiCerrarSesion);
+        jMenu8.add(jSeparator4);
+
+        ASmiSalir.setText("Salir");
+        ASmiSalir.addActionListener(this::ASmiSalirActionPerformed);
+        jMenu8.add(ASmiSalir);
+
+        jMenuBar4.add(jMenu8);
+
+        jMenu9.setText("Solicitud");
+
+        ASmiCompra.setText("Compra");
+        ASmiCompra.addActionListener(this::ASmiCompraActionPerformed);
+        jMenu9.add(ASmiCompra);
+
+        jMenuBar4.add(jMenu9);
+
+        frmAreaSolicitante.setJMenuBar(jMenuBar4);
+
+        frmASSolicitar.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        frmASSolicitar.setTitle("Solicitar compra de EPP´s o Insumos");
+        frmASSolicitar.setMinimumSize(new java.awt.Dimension(850, 450));
+
+        txfSolicitante.setEditable(false);
+
+        jLabel10.setText("Solicitante:");
+
+        jLabel11.setText("Área:");
+
+        txfArea.setEditable(false);
+
+        jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
+        jLabel12.setText("Fecha de Solicitud");
+
+        jLabel13.setText("N° Solicitud:");
+
+        txfNSolicitud.setEditable(false);
+
+        cbxProductoInsumo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Casco de seguridad", "Guantes de nitrilo", "Respirador con filtros", "Bolsas rojas para residuos peligrosos", "Kit antiderrames (absorbente)", "Etiquetas de identificación de residuos" }));
+
+        jLabel14.setText("Producto o Insumo:");
+
+        jLabel15.setText("Cantidad:");
+
+        btnSolicitar.setText("Agregar ->");
+        btnSolicitar.addActionListener(this::btnSolicitarActionPerformed);
+
+        btnLimpiar.setText("Limpiar");
+        btnLimpiar.addActionListener(this::btnLimpiarActionPerformed);
+
+        btnCancelar.setText("Cancelar");
+        btnCancelar.addActionListener(this::btnCancelarActionPerformed);
+
+        tbSolicitud.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Codigo", "Producto", "Tipo", "Cantidad"
+            }
+        ));
+        tbSolicitud.setColumnSelectionAllowed(true);
+        tbSolicitud.getTableHeader().setReorderingAllowed(false);
+        jScrollPane2.setViewportView(tbSolicitud);
+        tbSolicitud.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_SELECTION);
+
+        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jButton1.setText("Enviar solicitud");
+
+        jLabel16.setText("Detalles de solicitud:");
+
+        txaMotivo.setColumns(20);
+        txaMotivo.setLineWrap(true);
+        txaMotivo.setRows(5);
+        jScrollPane3.setViewportView(txaMotivo);
+
+        jLabel17.setText("Motivo o Justificación:");
+
+        txfSolicitudFecha.setEditable(false);
+
+        javax.swing.GroupLayout frmASSolicitarLayout = new javax.swing.GroupLayout(frmASSolicitar.getContentPane());
+        frmASSolicitar.getContentPane().setLayout(frmASSolicitarLayout);
+        frmASSolicitarLayout.setHorizontalGroup(
+            frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                        .addContainerGap()
+                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jSeparator5, javax.swing.GroupLayout.PREFERRED_SIZE, 367, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                                .addGap(24, 24, 24)
+                                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(cbxProductoInsumo, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(jLabel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(sprCantidad, javax.swing.GroupLayout.DEFAULT_SIZE, 74, Short.MAX_VALUE)))
+                                    .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                                        .addComponent(btnCancelar)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(btnSolicitar, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(btnLimpiar))))))
+                    .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                        .addGap(24, 24, 24)
+                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jLabel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(txfSolicitante, javax.swing.GroupLayout.DEFAULT_SIZE, 92, Short.MAX_VALUE)
+                                    .addComponent(txfNSolicitud))
+                                .addGap(38, 38, 38)
+                                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                                        .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(txfSolicitudFecha)
+                                            .addComponent(txfArea, javax.swing.GroupLayout.DEFAULT_SIZE, 92, Short.MAX_VALUE)))))
+                            .addComponent(jLabel17, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jScrollPane3))))
+                .addGap(23, 23, 23)
+                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 390, Short.MAX_VALUE)
+                    .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(13, Short.MAX_VALUE))
+        );
+        frmASSolicitarLayout.setVerticalGroup(
+            frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                .addGap(41, 41, 41)
+                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel12)
+                    .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel13)
+                            .addComponent(txfNSolicitud, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txfSolicitudFecha, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(27, 27, 27)
+                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(txfSolicitante, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel10)
+                            .addComponent(jLabel11)
+                            .addComponent(txfArea, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(18, 25, Short.MAX_VALUE)
+                        .addComponent(jLabel17)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(jSeparator5, javax.swing.GroupLayout.PREFERRED_SIZE, 11, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel14)
+                            .addComponent(jLabel15)))
+                    .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
+                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE))
+                    .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(cbxProductoInsumo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(sprCantidad, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(btnLimpiar)
+                            .addComponent(btnSolicitar)
+                            .addComponent(btnCancelar))))
+                .addGap(19, 19, 19))
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -114,15 +470,14 @@ public class frmLogin extends javax.swing.JFrame {
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel4)
-                .addContainerGap())
+                .addGap(0, 6, Short.MAX_VALUE)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 410, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel4)
+                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 316, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -186,40 +541,72 @@ public class frmLogin extends javax.swing.JFrame {
         
         String user = this.txfUser.getText();
         String pswd = this.txfPassword.getText();
-        String area = "";
         boolean band=false;
         
-        String query = "SELECT * FROM Usuarios WHERE Usuario = '"+user+"' AND Contraseña = '"+pswd+"'";
-        
         try{
-            Statement st = cn.ObtenerConexion().createStatement();
-            ResultSet rs = st.executeQuery(query);
             
-            while(rs.next()){
-                if(rs.getString(1)==null){
-                    band = false;
+            //String query = "SELECT * FROM Usuarios WHERE Usuario = '"+user+"' AND Contraseña = '"+pswd+"'";
+            String query = "SELECT Usuarios.idUsuario, Usuarios.Usuario, Usuarios.Contraseña, Usuarios.idArea, Area.nombreArea "
+                    + "FROM Usuarios , Area "
+                    + "WHERE Usuarios.idArea = Area.idArea AND Usuarios.Usuario = '"+user+"' AND Usuarios.Contraseña = '"+pswd+"'";
+            
+            if(user.equals("")){
+                JOptionPane.showMessageDialog(null,"Falta nombre de usuario");
+            }else{
+                if(pswd.equals("")){
+                    JOptionPane.showMessageDialog(null,"Falta contraseña");
                 }else{
-                    band = true;
-                    area = rs.getString("Area");
+                    Statement st = cn.ObtenerConexion().createStatement();
+                    ResultSet rs = st.executeQuery(query);
+
+                    while(rs.next()){
+                        if(rs.getString(1)==null){
+                            band = false;
+                            JOptionPane.showMessageDialog(null,"Usuario no encontrado");
+                        }else{
+                            band = true;
+                            sesion_activa.idUsuario = rs.getInt("idUsuario");
+                            sesion_activa.usuario = rs.getString("Usuario");
+                            sesion_activa.idArea = rs.getInt("idArea");
+                            sesion_activa.nombreArea = rs.getString("nombreArea");
+                            sesion_activa.mostrarDatosSesion();
+                            }
+                        }
+                    //Limpiar celdad de usuario y contraseña
+                        this.txfUser.setText("");
+                        this.txfPassword.setText("");
+                        //Terminar la conexion con la base de datos.
+                        cn.closeConnection();
+                    }
                 }
+            }catch(SQLException e){
+                JOptionPane.showMessageDialog(null, e.toString());
             }
-        }catch(SQLException e){
-            JOptionPane.showMessageDialog(null, e.toString());
-        }
-        //Abrimos la siguiente ventana si se confirma el empleado
+        //Abrimos la siguiente ventana de acuerdo al areae si se confirma el empleado
         if(band){
-            switch(area){
-                case "logistica":
-                    
-                    break;
-                case "TI":
+            switch(sesion_activa.nombreArea){
+                case "Jefe de administración" -> {
+                    this.frmJefeAdministracion.setVisible(true);
+                    this.dispose();
+                }
+                case "TI" -> {
                     this.frmTI.setVisible(true);
                     this.dispose();
-                    break;
+                }
+                case "Asistente de logistica" ->{
+                    this.frmAsistenteLogistica.setVisible(true);
+                    this.dispose();
+                }
+                case "Mecanico de flota"->{
+                    this.frmAreaSolicitante.setVisible(true);
+                    this.lblAreaPanel.setText("Panel: "+sesion_activa.nombreArea);
+                    this.dispose();
+                }
+                default ->{
+                    JOptionPane.showMessageDialog(null,"El usuario no tiene un area asignada");
+                }
             }
         }
-        
-        cn.closeConnection();
     }//GEN-LAST:event_btnLoginActionPerformed
 
     private void miSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miSalirActionPerformed
@@ -228,8 +615,62 @@ public class frmLogin extends javax.swing.JFrame {
 
     private void miCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_miCerrarSesionActionPerformed
         this.frmTI.dispose();
+        sesion_activa.resetearDatos();
         this.setVisible(true);
     }//GEN-LAST:event_miCerrarSesionActionPerformed
+
+    private void JAmiCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JAmiCerrarSesionActionPerformed
+        this.frmJefeAdministracion.dispose();
+        sesion_activa.resetearDatos();
+        this.setVisible(true);
+    }//GEN-LAST:event_JAmiCerrarSesionActionPerformed
+
+    private void ALmiSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ALmiSalirActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_ALmiSalirActionPerformed
+
+    private void ALmiCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ALmiCerrarSesionActionPerformed
+        this.frmAsistenteLogistica.dispose();
+        sesion_activa.resetearDatos();
+        this.setVisible(true);
+    }//GEN-LAST:event_ALmiCerrarSesionActionPerformed
+
+    private void ASmiSalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ASmiSalirActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_ASmiSalirActionPerformed
+
+    private void ASmiCerrarSesionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ASmiCerrarSesionActionPerformed
+        this.frmAreaSolicitante.dispose();
+        sesion_activa.resetearDatos();
+        this.setVisible(true);
+    }//GEN-LAST:event_ASmiCerrarSesionActionPerformed
+
+    private void btnSolicitarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSolicitarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSolicitarActionPerformed
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void ASmiCompraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ASmiCompraActionPerformed
+        this.frmASSolicitar.setVisible(true);
+        this.txfSolicitudFecha.setText(LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        //Datos cabecera
+        this.txfSolicitante.setText(sesion_activa.usuario);
+        this.txfArea.setText(sesion_activa.nombreArea);
+        //Cargar modelo de tabla
+        DefaultTableModel tablaModelo = new DefaultTableModel();
+        this.tbSolicitud.setModel(tablaModelo);
+        tablaModelo.addColumn("codigoProducto");
+        tablaModelo.addColumn("nombre");
+        tablaModelo.addColumn("tipo");
+        tablaModelo.addColumn("stock");
+    }//GEN-LAST:event_ASmiCompraActionPerformed
+
+    private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
+        this.frmASSolicitar.setVisible(false);
+    }//GEN-LAST:event_btnCancelarActionPerformed
 
     /**
      * @param args the command line arguments
@@ -257,21 +698,80 @@ public class frmLogin extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenuItem ALmiCerrarSesion;
+    private javax.swing.JMenuItem ALmiRecepcionarVerificar;
+    private javax.swing.JMenuItem ALmiSalir;
+    private javax.swing.JMenuItem ASmiCerrarSesion;
+    private javax.swing.JMenuItem ASmiCompra;
+    private javax.swing.JMenuItem ASmiSalir;
+    private javax.swing.JMenuItem JAmiCerrarSesion;
+    private javax.swing.JMenuItem JAmiOrdenCompra;
+    private javax.swing.JMenuItem JAmiSalir;
+    private javax.swing.JMenuItem JAmiSolicitudesPendientes;
+    private javax.swing.JButton btnCancelar;
+    private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnLogin;
+    private javax.swing.JButton btnSolicitar;
+    private javax.swing.JComboBox<String> cbxProductoInsumo;
+    private javax.swing.JFrame frmASSolicitar;
+    private javax.swing.JFrame frmAreaSolicitante;
+    private javax.swing.JFrame frmAsistenteLogistica;
+    private javax.swing.JFrame frmJASolicitudesPendientes;
+    private javax.swing.JFrame frmJefeAdministracion;
     private javax.swing.JFrame frmTI;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
+    private javax.swing.JLabel jLabel15;
+    private javax.swing.JLabel jLabel16;
+    private javax.swing.JLabel jLabel17;
+    private javax.swing.JLabel jLabel18;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenu jMenu3;
+    private javax.swing.JMenu jMenu4;
+    private javax.swing.JMenu jMenu5;
+    private javax.swing.JMenu jMenu6;
+    private javax.swing.JMenu jMenu7;
+    private javax.swing.JMenu jMenu8;
+    private javax.swing.JMenu jMenu9;
     private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JMenuBar jMenuBar2;
+    private javax.swing.JMenuBar jMenuBar3;
+    private javax.swing.JMenuBar jMenuBar4;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JPopupMenu.Separator jSeparator1;
+    private javax.swing.JPopupMenu.Separator jSeparator2;
+    private javax.swing.JPopupMenu.Separator jSeparator3;
+    private javax.swing.JPopupMenu.Separator jSeparator4;
+    private javax.swing.JSeparator jSeparator5;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JLabel lblAreaPanel;
     private javax.swing.JMenuItem miCerrarSesion;
     private javax.swing.JMenuItem miSalir;
+    private javax.swing.JSpinner sprCantidad;
+    private javax.swing.JTable tbSolicitud;
+    private javax.swing.JTextArea txaMotivo;
+    private javax.swing.JTextField txfArea;
+    private javax.swing.JTextField txfNSolicitud;
     private javax.swing.JTextField txfPassword;
+    private javax.swing.JTextField txfSolicitante;
+    private javax.swing.JTextField txfSolicitudFecha;
     private javax.swing.JTextField txfUser;
     // End of variables declaration//GEN-END:variables
 }
