@@ -4,6 +4,7 @@
  */
 package ulloa_sa;
 import java.sql.*;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -13,7 +14,7 @@ public class cConnection {
     public cConnection(){
         loadDriver();
     }
-    private String url = "jdbc:ucanaccess://C:\\Users\\USER\\Documents\\2026-20\\POO\\Ulloa_SA\\Ulloa_Sa\\Ulloa_SA_DB.accdb";
+    private String url = "jdbc:ucanaccess://C:\\Users\\USER\\Documents\\2026-20\\POO\\Ulloa_SA\\Ulloa_Sa\\Ulloa_SA_DB_Nueva.accdb";
     private String usr = "";
     private String pswd="";
     private Connection con = null;
@@ -30,7 +31,9 @@ public class cConnection {
         try{
             con = DriverManager.getConnection(url,usr,pswd);
         }catch(SQLException e){
+            JOptionPane.showMessageDialog(null, e.getMessage());
             System.out.println("No se pudo establecer la conexion");
+            e.printStackTrace();
             return null;
         }
         System.out.println("Conexion establecida con: "+url);
