@@ -77,6 +77,7 @@ public class frmLogin extends javax.swing.JFrame {
         JAmiSolicitudesPendientes = new javax.swing.JMenuItem();
         frmAsistenteLogistica = new javax.swing.JFrame();
         jLabel9 = new javax.swing.JLabel();
+        jLabel41 = new javax.swing.JLabel();
         jMenuBar3 = new javax.swing.JMenuBar();
         jMenu5 = new javax.swing.JMenu();
         ALmiCerrarSesion = new javax.swing.JMenuItem();
@@ -120,8 +121,8 @@ public class frmLogin extends javax.swing.JFrame {
         jLabel17 = new javax.swing.JLabel();
         txfSolicitudFecha = new javax.swing.JTextField();
         sprCantidad = new javax.swing.JSpinner();
-        jLabel8 = new javax.swing.JLabel();
-        jLabel8 = new javax.swing.JLabel();
+        jLabel42 = new javax.swing.JLabel();
+        jLabel40 = new javax.swing.JLabel();
         frmALSolicitudesPendiente = new javax.swing.JFrame();
         jScrollPane4 = new javax.swing.JScrollPane();
         tblSPSolicitudes = new javax.swing.JTable();
@@ -235,12 +236,17 @@ public class frmLogin extends javax.swing.JFrame {
 
         frmJefeAdministracion.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         frmJefeAdministracion.setTitle("Jefe de Administracion - Principal");
-        frmJefeAdministracion.setMinimumSize(new java.awt.Dimension(500, 300));
+        frmJefeAdministracion.setMinimumSize(new java.awt.Dimension(550, 340));
         frmJefeAdministracion.getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        jLabel7.setBackground(new java.awt.Color(54, 134, 90));
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel7.setText("Panel: Jefe de Administración");
-        frmJefeAdministracion.getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, 510, 50));
+        jLabel7.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel7.setText("   Panel: Jefe de Administración");
+        jLabel7.setOpaque(true);
+        frmJefeAdministracion.getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 220, 540, 40));
+
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imgs/Ulloa-flota-Cisterna-01.jpg"))); // NOI18N
         frmJefeAdministracion.getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 540, 280));
 
         jMenu3.setText("Sesión");
@@ -267,12 +273,19 @@ public class frmLogin extends javax.swing.JFrame {
 
         frmAsistenteLogistica.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         frmAsistenteLogistica.setTitle("Asistente de logistica - Principal");
-        frmAsistenteLogistica.setMinimumSize(new java.awt.Dimension(500, 300));
+        frmAsistenteLogistica.setMinimumSize(new java.awt.Dimension(550, 340));
+        frmAsistenteLogistica.setPreferredSize(new java.awt.Dimension(550, 340));
         frmAsistenteLogistica.getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        jLabel9.setBackground(new java.awt.Color(54, 134, 90));
         jLabel9.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        jLabel9.setText("Panel: Asistente de logistica / Almacén");
-        frmAsistenteLogistica.getContentPane().add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 170, 470, 60));
+        jLabel9.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel9.setText("   Panel: Asistente de logistica / Almacén");
+        jLabel9.setOpaque(true);
+        frmAsistenteLogistica.getContentPane().add(jLabel9, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 200, 550, 50));
+
+        jLabel41.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imgs/Ulloa-flota-Cisterna-01.jpg"))); // NOI18N
+        frmAsistenteLogistica.getContentPane().add(jLabel41, new org.netbeans.lib.awtextra.AbsoluteConstraints(-5, -4, 570, 310));
 
         jMenu5.setText("Sesión");
 
@@ -306,14 +319,19 @@ public class frmLogin extends javax.swing.JFrame {
 
         frmAreaSolicitante.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         frmAreaSolicitante.setTitle("Area solicitante - Principal");
-        frmAreaSolicitante.setMinimumSize(new java.awt.Dimension(500, 300));
+        frmAreaSolicitante.setMinimumSize(new java.awt.Dimension(550, 340));
         frmAreaSolicitante.setResizable(false);
         frmAreaSolicitante.getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
+        lblAreaPanel.setBackground(new java.awt.Color(54, 134, 90));
         lblAreaPanel.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
-        lblAreaPanel.setText("Panel: \"Area\"");
-        frmAreaSolicitante.getContentPane().add(lblAreaPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 170, 480, 50));
-        frmAreaSolicitante.getContentPane().add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 500, 230));
+        lblAreaPanel.setForeground(new java.awt.Color(255, 255, 255));
+        lblAreaPanel.setText("    Panel: \"Area\"");
+        lblAreaPanel.setOpaque(true);
+        frmAreaSolicitante.getContentPane().add(lblAreaPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 210, 560, 50));
+
+        jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imgs/Ulloa-flota-Cisterna-01.jpg"))); // NOI18N
+        frmAreaSolicitante.getContentPane().add(jLabel18, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 550, 320));
 
         jMenu8.setText("Sesión");
 
@@ -340,7 +358,7 @@ public class frmLogin extends javax.swing.JFrame {
 
         frmASSolicitar.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         frmASSolicitar.setTitle("Solicitar compra de EPP´s o Insumos");
-        frmASSolicitar.setMinimumSize(new java.awt.Dimension(850, 450));
+        frmASSolicitar.setMinimumSize(new java.awt.Dimension(830, 490));
 
         txfSolicitante.setEditable(false);
 
@@ -386,7 +404,9 @@ public class frmLogin extends javax.swing.JFrame {
         jScrollPane2.setViewportView(tbSolicitud);
         tbSolicitud.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
 
+        btnEnviarSolicitud.setBackground(new java.awt.Color(54, 134, 90));
         btnEnviarSolicitud.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnEnviarSolicitud.setForeground(new java.awt.Color(255, 255, 255));
         btnEnviarSolicitud.setText("Enviar solicitud");
         btnEnviarSolicitud.addActionListener(this::btnEnviarSolicitudActionPerformed);
 
@@ -397,75 +417,90 @@ public class frmLogin extends javax.swing.JFrame {
         txaMotivo.setRows(5);
         jScrollPane3.setViewportView(txaMotivo);
 
+        jLabel17.setBackground(new java.awt.Color(54, 134, 90));
+        jLabel17.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        jLabel17.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel17.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel17.setText("Motivo o Justificación:");
+        jLabel17.setOpaque(true);
 
         txfSolicitudFecha.setEditable(false);
+        txfSolicitudFecha.setHorizontalAlignment(javax.swing.JTextField.CENTER);
+
+        jLabel42.setBackground(new java.awt.Color(54, 134, 90));
+        jLabel42.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel42.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel42.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel42.setText("Area Solicitante - Solicitar");
+        jLabel42.setOpaque(true);
 
         javax.swing.GroupLayout frmASSolicitarLayout = new javax.swing.GroupLayout(frmASSolicitar.getContentPane());
         frmASSolicitar.getContentPane().setLayout(frmASSolicitarLayout);
         frmASSolicitarLayout.setHorizontalGroup(
             frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(frmASSolicitarLayout.createSequentialGroup()
-                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(frmASSolicitarLayout.createSequentialGroup()
-                        .addContainerGap()
-                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jSeparator5, javax.swing.GroupLayout.PREFERRED_SIZE, 367, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(frmASSolicitarLayout.createSequentialGroup()
-                                .addGap(24, 24, 24)
-                                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(frmASSolicitarLayout.createSequentialGroup()
-                                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(jLabel14, javax.swing.GroupLayout.PREFERRED_SIZE, 218, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(cbxProductoInsumo, javax.swing.GroupLayout.PREFERRED_SIZE, 239, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                            .addComponent(jLabel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                            .addComponent(sprCantidad, javax.swing.GroupLayout.DEFAULT_SIZE, 74, Short.MAX_VALUE)))
-                                    .addGroup(frmASSolicitarLayout.createSequentialGroup()
-                                        .addComponent(btnCancelar)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(btnAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                        .addComponent(btnLimpiar))))))
+                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                     .addGroup(frmASSolicitarLayout.createSequentialGroup()
                         .addGap(24, 24, 24)
-                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                        .addComponent(jLabel42, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, frmASSolicitarLayout.createSequentialGroup()
+                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(frmASSolicitarLayout.createSequentialGroup()
-                                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(jLabel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                    .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(txfSolicitante, javax.swing.GroupLayout.DEFAULT_SIZE, 92, Short.MAX_VALUE)
-                                    .addComponent(txfNSolicitud))
-                                .addGap(38, 38, 38)
-                                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                    .addComponent(jLabel12, javax.swing.GroupLayout.PREFERRED_SIZE, 113, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addContainerGap()
+                                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jSeparator5, javax.swing.GroupLayout.PREFERRED_SIZE, 367, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(frmASSolicitarLayout.createSequentialGroup()
-                                        .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addGap(24, 24, 24)
+                                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                                                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                    .addComponent(cbxProductoInsumo, 0, 239, Short.MAX_VALUE)
+                                                    .addComponent(jLabel14, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                    .addComponent(jLabel15, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                                    .addComponent(sprCantidad, javax.swing.GroupLayout.DEFAULT_SIZE, 74, Short.MAX_VALUE)))
+                                            .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                                                .addComponent(btnCancelar)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                .addComponent(btnAgregar, javax.swing.GroupLayout.PREFERRED_SIZE, 153, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                .addComponent(btnLimpiar))))))
+                            .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                                .addGap(27, 27, 27)
+                                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(jLabel13, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                            .addComponent(jLabel10, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                            .addComponent(txfSolicitudFecha)
-                                            .addComponent(txfArea, javax.swing.GroupLayout.DEFAULT_SIZE, 92, Short.MAX_VALUE)))))
-                            .addComponent(jLabel17, javax.swing.GroupLayout.PREFERRED_SIZE, 184, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jScrollPane3))))
-                .addGap(23, 23, 23)
-                .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 390, Short.MAX_VALUE)
-                    .addComponent(btnEnviarSolicitud, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                            .addComponent(txfSolicitante, javax.swing.GroupLayout.DEFAULT_SIZE, 92, Short.MAX_VALUE)
+                                            .addComponent(txfNSolicitud))
+                                        .addGap(38, 38, 38)
+                                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                            .addGroup(frmASSolicitarLayout.createSequentialGroup()
+                                                .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                .addComponent(txfArea, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                            .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                .addComponent(txfSolicitudFecha)
+                                                .addComponent(jLabel12, javax.swing.GroupLayout.DEFAULT_SIZE, 115, Short.MAX_VALUE))))
+                                    .addComponent(jScrollPane3)
+                                    .addComponent(jLabel17, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                        .addGap(23, 23, 23)
+                        .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.DEFAULT_SIZE, 390, Short.MAX_VALUE)
+                            .addComponent(btnEnviarSolicitud, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap(13, Short.MAX_VALUE))
-            .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(frmASSolicitarLayout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 500, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 0, Short.MAX_VALUE)))
         );
         frmASSolicitarLayout.setVerticalGroup(
             frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(frmASSolicitarLayout.createSequentialGroup()
-                .addGap(41, 41, 41)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel42, javax.swing.GroupLayout.PREFERRED_SIZE, 41, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel12)
                     .addComponent(jLabel16, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -482,7 +517,7 @@ public class frmLogin extends javax.swing.JFrame {
                             .addComponent(jLabel10)
                             .addComponent(jLabel11)
                             .addComponent(txfArea, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(18, 25, Short.MAX_VALUE)
+                        .addGap(18, 18, Short.MAX_VALUE)
                         .addComponent(jLabel17)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jScrollPane3, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -496,7 +531,7 @@ public class frmLogin extends javax.swing.JFrame {
                 .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(frmASSolicitarLayout.createSequentialGroup()
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(btnEnviarSolicitud, javax.swing.GroupLayout.DEFAULT_SIZE, 60, Short.MAX_VALUE))
+                        .addComponent(btnEnviarSolicitud, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(frmASSolicitarLayout.createSequentialGroup()
                         .addGap(6, 6, 6)
                         .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
@@ -508,11 +543,6 @@ public class frmLogin extends javax.swing.JFrame {
                             .addComponent(btnAgregar)
                             .addComponent(btnCancelar))))
                 .addGap(19, 19, 19))
-            .addGroup(frmASSolicitarLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                .addGroup(frmASSolicitarLayout.createSequentialGroup()
-                    .addGap(0, 0, Short.MAX_VALUE)
-                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 250, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addGap(0, 0, Short.MAX_VALUE)))
         );
 
         frmALSolicitudesPendiente.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -548,7 +578,8 @@ public class frmLogin extends javax.swing.JFrame {
         jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel22.setForeground(new java.awt.Color(255, 255, 255));
         jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel22.setText("Solicitudes pendientes");
+        jLabel22.setText("Asistente de Logistica - Solicitudes pendientes");
+        jLabel22.setOpaque(true);
 
         jLabel19.setText("N° Solicitud:");
 
@@ -569,13 +600,19 @@ public class frmLogin extends javax.swing.JFrame {
 
         jLabel23.setText("Motivo o justificacion:");
 
+        jLabel24.setBackground(new java.awt.Color(54, 134, 90));
         jLabel24.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel24.setForeground(new java.awt.Color(255, 255, 255));
         jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel24.setText("Datos de la solicitud");
+        jLabel24.setOpaque(true);
 
+        jLabel25.setBackground(new java.awt.Color(54, 134, 90));
         jLabel25.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel25.setForeground(new java.awt.Color(255, 255, 255));
         jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel25.setText("Detalle y disponibilidad");
+        jLabel25.setOpaque(true);
 
         tblSPDetalle.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -592,14 +629,21 @@ public class frmLogin extends javax.swing.JFrame {
         jScrollPane6.setViewportView(tblSPDetalle);
         tblSPDetalle.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
 
+        btnSPPrepararEntrega.setBackground(new java.awt.Color(54, 134, 90));
+        btnSPPrepararEntrega.setForeground(new java.awt.Color(255, 255, 255));
         btnSPPrepararEntrega.setText("Preparar entrega");
         btnSPPrepararEntrega.setEnabled(false);
         btnSPPrepararEntrega.addActionListener(this::btnSPPrepararEntregaActionPerformed);
 
+        btnSPGenerarSolicitudCompra.setBackground(new java.awt.Color(54, 134, 90));
+        btnSPGenerarSolicitudCompra.setForeground(new java.awt.Color(255, 255, 255));
         btnSPGenerarSolicitudCompra.setText("Generar Solicitud de compra");
         btnSPGenerarSolicitudCompra.setEnabled(false);
         btnSPGenerarSolicitudCompra.addActionListener(this::btnSPGenerarSolicitudCompraActionPerformed);
 
+        btnSPCerrar.setBackground(new java.awt.Color(255, 204, 204));
+        btnSPCerrar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnSPCerrar.setForeground(new java.awt.Color(255, 0, 51));
         btnSPCerrar.setText("Cerrar");
         btnSPCerrar.addActionListener(this::btnSPCerrarActionPerformed);
 
@@ -705,7 +749,7 @@ public class frmLogin extends javax.swing.JFrame {
                     .addComponent(btnSPPrepararEntrega)
                     .addComponent(btnSPGenerarSolicitudCompra)
                     .addComponent(btnSPCerrar))
-                .addContainerGap(40, Short.MAX_VALUE))
+                .addContainerGap(30, Short.MAX_VALUE))
         );
 
         frmJASolicitudesCompra.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
@@ -987,6 +1031,7 @@ public class frmLogin extends javax.swing.JFrame {
         );
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("Ulloa SA - Iniciar sesión");
         setBackground(new java.awt.Color(244, 246, 245));
         setResizable(false);
 
@@ -2410,10 +2455,12 @@ private void cargarCotizacionesJA(int idSolicitud) {
     private javax.swing.JLabel jLabel38;
     private javax.swing.JLabel jLabel39;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel40;
+    private javax.swing.JLabel jLabel41;
+    private javax.swing.JLabel jLabel42;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
-    private javax.swing.JLabel jLabel8;
     private javax.swing.JLabel jLabel9;
     private javax.swing.JMenu jMenu1;
     private javax.swing.JMenu jMenu10;
