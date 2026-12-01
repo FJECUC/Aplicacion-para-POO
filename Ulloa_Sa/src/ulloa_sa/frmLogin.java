@@ -3,12 +3,22 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package ulloa_sa;
+//import java.awt.List;
+import java.awt.Desktop;
+import java.util.List;
+import java.math.BigDecimal;
+import java.net.URI;
 import java.sql.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.Locale;
+import java.util.Map;
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Fernando Espinoza
@@ -33,6 +43,7 @@ public class frmLogin extends javax.swing.JFrame {
         this.frmAsistenteLogistica.setLocationRelativeTo(null);
         this.frmALSolicitudesPendiente.setLocationRelativeTo(null);
         this.frmJefeAdministracion.setLocationRelativeTo(null);
+        this.frmJASolicitudesCompra.setLocationRelativeTo(null);
     }
     
     Sesion sesion_activa = new  Sesion();
@@ -64,8 +75,6 @@ public class frmLogin extends javax.swing.JFrame {
         JAmiSalir = new javax.swing.JMenuItem();
         jMenu7 = new javax.swing.JMenu();
         JAmiSolicitudesPendientes = new javax.swing.JMenuItem();
-        jMenu4 = new javax.swing.JMenu();
-        JAmiOrdenCompra = new javax.swing.JMenuItem();
         frmAsistenteLogistica = new javax.swing.JFrame();
         jLabel9 = new javax.swing.JLabel();
         jMenuBar3 = new javax.swing.JMenuBar();
@@ -77,9 +86,6 @@ public class frmLogin extends javax.swing.JFrame {
         ALmiRecepcionarVerificar = new javax.swing.JMenuItem();
         jMenu10 = new javax.swing.JMenu();
         ALmiPendientes = new javax.swing.JMenuItem();
-        frmJASolicitudesPendientes = new javax.swing.JFrame();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        jTable1 = new javax.swing.JTable();
         frmAreaSolicitante = new javax.swing.JFrame();
         lblAreaPanel = new javax.swing.JLabel();
         jLabel18 = new javax.swing.JLabel();
@@ -134,15 +140,46 @@ public class frmLogin extends javax.swing.JFrame {
         jSeparator7 = new javax.swing.JSeparator();
         jLabel25 = new javax.swing.JLabel();
         jScrollPane6 = new javax.swing.JScrollPane();
-        jTable3 = new javax.swing.JTable();
-        jButton1 = new javax.swing.JButton();
-        jButton2 = new javax.swing.JButton();
-        jButton3 = new javax.swing.JButton();
+        tblSPDetalle = new javax.swing.JTable();
+        btnSPPrepararEntrega = new javax.swing.JButton();
+        btnSPGenerarSolicitudCompra = new javax.swing.JButton();
+        btnSPCerrar = new javax.swing.JButton();
         cbxEstado = new javax.swing.JComboBox<>();
         jLabel26 = new javax.swing.JLabel();
         btnSPActualizar = new javax.swing.JButton();
         jLabel27 = new javax.swing.JLabel();
         txfSPSolicitante = new javax.swing.JTextField();
+        frmJASolicitudesCompra = new javax.swing.JFrame();
+        jLabel30 = new javax.swing.JLabel();
+        jLabel31 = new javax.swing.JLabel();
+        cbxJAEstado = new javax.swing.JComboBox<>();
+        btnJAActualizar = new javax.swing.JButton();
+        jScrollPane7 = new javax.swing.JScrollPane();
+        tblJASolicitudes = new javax.swing.JTable();
+        jLabel32 = new javax.swing.JLabel();
+        txfJANSolicitud = new javax.swing.JTextField();
+        jLabel33 = new javax.swing.JLabel();
+        jLabel34 = new javax.swing.JLabel();
+        txfJAAreaSolicitante = new javax.swing.JTextField();
+        jLabel37 = new javax.swing.JLabel();
+        jScrollPane8 = new javax.swing.JScrollPane();
+        txaJAMotivo = new javax.swing.JTextArea();
+        cbxJAProveedor = new javax.swing.JComboBox<>();
+        txfJAPrecioUnitario = new javax.swing.JTextField();
+        jScrollPane9 = new javax.swing.JScrollPane();
+        tblJAProductosComprar = new javax.swing.JTable();
+        jLabel35 = new javax.swing.JLabel();
+        btnJARegistrarCotizacion = new javax.swing.JButton();
+        jLabel36 = new javax.swing.JLabel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblJACotizacion = new javax.swing.JTable();
+        jScrollPane10 = new javax.swing.JScrollPane();
+        tblJAResumenSeleccion = new javax.swing.JTable();
+        jLabel38 = new javax.swing.JLabel();
+        btnJAGenerarCompra = new javax.swing.JButton();
+        btnJAEnviarProveedor = new javax.swing.JButton();
+        btnJACerrar = new javax.swing.JButton();
+        jLabel39 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         txfUser = new javax.swing.JTextField();
@@ -151,6 +188,9 @@ public class frmLogin extends javax.swing.JFrame {
         btnLogin = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jLabel4 = new javax.swing.JLabel();
+        jSeparator8 = new javax.swing.JSeparator();
+        jLabel28 = new javax.swing.JLabel();
+        jLabel29 = new javax.swing.JLabel();
 
         frmTI.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         frmTI.setMinimumSize(new java.awt.Dimension(420, 280));
@@ -194,12 +234,13 @@ public class frmLogin extends javax.swing.JFrame {
         );
 
         frmJefeAdministracion.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        frmJefeAdministracion.setTitle("Jefe de Administracion - Principal");
         frmJefeAdministracion.setMinimumSize(new java.awt.Dimension(500, 300));
         frmJefeAdministracion.getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel7.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
         jLabel7.setText("Panel: Jefe de Administración");
-        frmJefeAdministracion.getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 206, 510, 50));
+        frmJefeAdministracion.getContentPane().add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 170, 510, 50));
         frmJefeAdministracion.getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 540, 280));
 
         jMenu3.setText("Sesión");
@@ -216,21 +257,16 @@ public class frmLogin extends javax.swing.JFrame {
 
         jMenu7.setText("Solicitudes");
 
-        JAmiSolicitudesPendientes.setText("Pendientes");
+        JAmiSolicitudesPendientes.setText("Ver ...");
+        JAmiSolicitudesPendientes.addActionListener(this::JAmiSolicitudesPendientesActionPerformed);
         jMenu7.add(JAmiSolicitudesPendientes);
 
         jMenuBar2.add(jMenu7);
 
-        jMenu4.setText("Generar");
-
-        JAmiOrdenCompra.setText("Orden de compra");
-        jMenu4.add(JAmiOrdenCompra);
-
-        jMenuBar2.add(jMenu4);
-
         frmJefeAdministracion.setJMenuBar(jMenuBar2);
 
         frmAsistenteLogistica.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        frmAsistenteLogistica.setTitle("Asistente de logistica - Principal");
         frmAsistenteLogistica.setMinimumSize(new java.awt.Dimension(500, 300));
         frmAsistenteLogistica.getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -268,25 +304,8 @@ public class frmLogin extends javax.swing.JFrame {
 
         frmAsistenteLogistica.setJMenuBar(jMenuBar3);
 
-        frmJASolicitudesPendientes.setMinimumSize(new java.awt.Dimension(500, 300));
-        frmJASolicitudesPendientes.getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-
-        jTable1.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Title 1", "Title 2", "Title 3", "Title 4"
-            }
-        ));
-        jScrollPane1.setViewportView(jTable1);
-
-        frmJASolicitudesPendientes.getContentPane().add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 40, 260, 250));
-
         frmAreaSolicitante.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        frmAreaSolicitante.setTitle("Area solicitante - Principal");
         frmAreaSolicitante.setMinimumSize(new java.awt.Dimension(500, 300));
         frmAreaSolicitante.setResizable(false);
         frmAreaSolicitante.getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -497,6 +516,8 @@ public class frmLogin extends javax.swing.JFrame {
         );
 
         frmALSolicitudesPendiente.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        frmALSolicitudesPendiente.setTitle("Asistente de Logistica - Solicitudes pendientes");
+        frmALSolicitudesPendiente.setBackground(new java.awt.Color(0, 102, 0));
         frmALSolicitudesPendiente.setMinimumSize(new java.awt.Dimension(620, 720));
 
         tblSPSolicitudes.setModel(new javax.swing.table.DefaultTableModel(
@@ -523,7 +544,9 @@ public class frmLogin extends javax.swing.JFrame {
         jScrollPane4.setViewportView(tblSPSolicitudes);
         tblSPSolicitudes.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
 
+        jLabel22.setBackground(new java.awt.Color(23, 75, 56));
         jLabel22.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel22.setForeground(new java.awt.Color(255, 255, 255));
         jLabel22.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel22.setText("Solicitudes pendientes");
 
@@ -554,7 +577,7 @@ public class frmLogin extends javax.swing.JFrame {
         jLabel25.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel25.setText("Detalle y disponibilidad");
 
-        jTable3.setModel(new javax.swing.table.DefaultTableModel(
+        tblSPDetalle.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null},
                 {null, null, null, null, null, null},
@@ -565,18 +588,20 @@ public class frmLogin extends javax.swing.JFrame {
                 "Codigo", "Producto", "Tipo", "Cantidad pedida", "Stock actual", "Disponibilidad"
             }
         ));
-        jTable3.setColumnSelectionAllowed(true);
-        jScrollPane6.setViewportView(jTable3);
-        jTable3.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
+        tblSPDetalle.setColumnSelectionAllowed(true);
+        jScrollPane6.setViewportView(tblSPDetalle);
+        tblSPDetalle.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
 
-        jButton1.setText("Preparar entrega");
-        jButton1.setEnabled(false);
+        btnSPPrepararEntrega.setText("Preparar entrega");
+        btnSPPrepararEntrega.setEnabled(false);
+        btnSPPrepararEntrega.addActionListener(this::btnSPPrepararEntregaActionPerformed);
 
-        jButton2.setText("Generar Solicitud de compra");
-        jButton2.setEnabled(false);
+        btnSPGenerarSolicitudCompra.setText("Generar Solicitud de compra");
+        btnSPGenerarSolicitudCompra.setEnabled(false);
+        btnSPGenerarSolicitudCompra.addActionListener(this::btnSPGenerarSolicitudCompraActionPerformed);
 
-        jButton3.setText("Cerrar");
-        jButton3.addActionListener(this::jButton3ActionPerformed);
+        btnSPCerrar.setText("Cerrar");
+        btnSPCerrar.addActionListener(this::btnSPCerrarActionPerformed);
 
         cbxEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Pendiente", "En compra", "Atendida", "Todas" }));
 
@@ -597,11 +622,11 @@ public class frmLogin extends javax.swing.JFrame {
                 .addGap(16, 16, 16)
                 .addGroup(frmALSolicitudesPendienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, frmALSolicitudesPendienteLayout.createSequentialGroup()
-                        .addComponent(jButton1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(btnSPPrepararEntrega, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton2, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnSPGenerarSolicitudCompra, javax.swing.GroupLayout.PREFERRED_SIZE, 215, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(18, 18, 18)
-                        .addComponent(jButton3, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(btnSPCerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(jLabel24, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jLabel22, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(jScrollPane5)
@@ -635,7 +660,7 @@ public class frmLogin extends javax.swing.JFrame {
                         .addGroup(frmALSolicitudesPendienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(txfSPSolicitante, javax.swing.GroupLayout.DEFAULT_SIZE, 125, Short.MAX_VALUE)
                             .addComponent(txfSPFechaSolicitada))))
-                .addContainerGap(25, Short.MAX_VALUE))
+                .addContainerGap(19, Short.MAX_VALUE))
         );
         frmALSolicitudesPendienteLayout.setVerticalGroup(
             frmALSolicitudesPendienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -677,17 +702,300 @@ public class frmLogin extends javax.swing.JFrame {
                 .addComponent(jScrollPane6, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(frmALSolicitudesPendienteLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
-                    .addComponent(jButton2)
-                    .addComponent(jButton3))
+                    .addComponent(btnSPPrepararEntrega)
+                    .addComponent(btnSPGenerarSolicitudCompra)
+                    .addComponent(btnSPCerrar))
                 .addContainerGap(40, Short.MAX_VALUE))
         );
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        frmJASolicitudesCompra.setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        frmJASolicitudesCompra.setTitle("Jefe de administracion - Solicitudes");
+        frmJASolicitudesCompra.setBackground(new java.awt.Color(204, 255, 204));
+        frmJASolicitudesCompra.setMinimumSize(new java.awt.Dimension(1280, 500));
 
-        jLabel1.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
+        jLabel30.setBackground(new java.awt.Color(23, 75, 56));
+        jLabel30.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel30.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel30.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel30.setText("J.A. - Solicitudes");
+        jLabel30.setOpaque(true);
+
+        jLabel31.setText("Buscar por estado:");
+
+        cbxJAEstado.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "En compra", "Pendiente", "Atendida", "Todas" }));
+
+        btnJAActualizar.setBackground(new java.awt.Color(34, 118, 87));
+        btnJAActualizar.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnJAActualizar.setForeground(new java.awt.Color(255, 255, 255));
+        btnJAActualizar.setText("Actualizar");
+        btnJAActualizar.addActionListener(this::btnJAActualizarActionPerformed);
+
+        tblJASolicitudes.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "N°", "Fecha", "Area", "Solicitante", "Estado"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, true, true, true, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblJASolicitudes.getTableHeader().setReorderingAllowed(false);
+        jScrollPane7.setViewportView(tblJASolicitudes);
+        tblJASolicitudes.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
+
+        jLabel32.setBackground(new java.awt.Color(23, 75, 56));
+        jLabel32.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel32.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel32.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel32.setText("Productos a comprar");
+        jLabel32.setOpaque(true);
+
+        txfJANSolicitud.setEditable(false);
+
+        jLabel33.setText("N° Solicitud:");
+
+        jLabel34.setText("Area solicitante:");
+
+        txfJAAreaSolicitante.setEditable(false);
+
+        jLabel37.setText("Motivo o justificacion:");
+
+        txaJAMotivo.setEditable(false);
+        txaJAMotivo.setColumns(20);
+        txaJAMotivo.setRows(5);
+        jScrollPane8.setViewportView(txaJAMotivo);
+
+        tblJAProductosComprar.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
+            },
+            new String [] {
+                "Codigo", "Producto", "Tipo", "Cantidad Pedida", "Stock actual", "Cantidad a comprar"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, true, true, true, false, true
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblJAProductosComprar.getTableHeader().setReorderingAllowed(false);
+        jScrollPane9.setViewportView(tblJAProductosComprar);
+        tblJAProductosComprar.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
+
+        jLabel35.setBackground(new java.awt.Color(23, 75, 56));
+        jLabel35.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel35.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel35.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel35.setText("Cotización");
+        jLabel35.setOpaque(true);
+
+        btnJARegistrarCotizacion.setBackground(new java.awt.Color(34, 118, 87));
+        btnJARegistrarCotizacion.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
+        btnJARegistrarCotizacion.setForeground(new java.awt.Color(255, 255, 255));
+        btnJARegistrarCotizacion.setText("Registrar Cotizacion");
+        btnJARegistrarCotizacion.addActionListener(this::btnJARegistrarCotizacionActionPerformed);
+
+        jLabel36.setText("Precio Unitario:");
+
+        tblJACotizacion.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "Producto", "Proveedor", "Precio"
+            }
+        ));
+        jScrollPane1.setViewportView(tblJACotizacion);
+
+        tblJAResumenSeleccion.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Proveedor", "Productos Cotizados", "Total", "Estado"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
+
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tblJAResumenSeleccion.setColumnSelectionAllowed(true);
+        jScrollPane10.setViewportView(tblJAResumenSeleccion);
+        tblJAResumenSeleccion.getColumnModel().getSelectionModel().setSelectionMode(javax.swing.ListSelectionModel.SINGLE_INTERVAL_SELECTION);
+
+        jLabel38.setBackground(new java.awt.Color(23, 75, 56));
+        jLabel38.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        jLabel38.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel38.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel38.setText("Resumen selección");
+        jLabel38.setOpaque(true);
+
+        btnJAGenerarCompra.setBackground(new java.awt.Color(34, 118, 87));
+        btnJAGenerarCompra.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnJAGenerarCompra.setForeground(new java.awt.Color(255, 255, 255));
+        btnJAGenerarCompra.setText("Generar Orden de Compra");
+        btnJAGenerarCompra.addActionListener(this::btnJAGenerarCompraActionPerformed);
+
+        btnJAEnviarProveedor.setBackground(new java.awt.Color(34, 118, 87));
+        btnJAEnviarProveedor.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
+        btnJAEnviarProveedor.setForeground(new java.awt.Color(255, 255, 255));
+        btnJAEnviarProveedor.setText("Enviar al proveedor");
+        btnJAEnviarProveedor.addActionListener(this::btnJAEnviarProveedorActionPerformed);
+
+        btnJACerrar.setBackground(new java.awt.Color(255, 204, 204));
+        btnJACerrar.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnJACerrar.setForeground(new java.awt.Color(255, 0, 51));
+        btnJACerrar.setText("Cerrar");
+        btnJACerrar.addActionListener(this::btnJACerrarActionPerformed);
+
+        jLabel39.setText("Proveedor:");
+
+        javax.swing.GroupLayout frmJASolicitudesCompraLayout = new javax.swing.GroupLayout(frmJASolicitudesCompra.getContentPane());
+        frmJASolicitudesCompra.getContentPane().setLayout(frmJASolicitudesCompraLayout);
+        frmJASolicitudesCompraLayout.setHorizontalGroup(
+            frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(frmJASolicitudesCompraLayout.createSequentialGroup()
+                .addGap(21, 21, 21)
+                .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel32, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jLabel30, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane8)
+                    .addComponent(jScrollPane7)
+                    .addGroup(frmJASolicitudesCompraLayout.createSequentialGroup()
+                        .addComponent(jLabel31, javax.swing.GroupLayout.PREFERRED_SIZE, 105, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cbxJAEstado, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnJAActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 189, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(frmJASolicitudesCompraLayout.createSequentialGroup()
+                        .addComponent(jLabel33, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(txfJANSolicitud, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 101, Short.MAX_VALUE)
+                        .addComponent(jLabel34)
+                        .addGap(14, 14, 14)
+                        .addComponent(txfJAAreaSolicitante, javax.swing.GroupLayout.PREFERRED_SIZE, 154, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jLabel37, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane9))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 47, Short.MAX_VALUE)
+                .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabel35, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(frmJASolicitudesCompraLayout.createSequentialGroup()
+                        .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 330, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(btnJARegistrarCotizacion, javax.swing.GroupLayout.PREFERRED_SIZE, 228, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(frmJASolicitudesCompraLayout.createSequentialGroup()
+                                .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jLabel36, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(jLabel39, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                .addGap(18, 18, 18)
+                                .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(cbxJAProveedor, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                    .addComponent(txfJAPrecioUnitario)))))
+                    .addComponent(jLabel38, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jScrollPane10)
+                    .addGroup(frmJASolicitudesCompraLayout.createSequentialGroup()
+                        .addComponent(btnJAGenerarCompra, javax.swing.GroupLayout.PREFERRED_SIZE, 222, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnJAEnviarProveedor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addGap(18, 18, 18)
+                        .addComponent(btnJACerrar, javax.swing.GroupLayout.PREFERRED_SIZE, 120, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(21, 21, 21))
+        );
+        frmJASolicitudesCompraLayout.setVerticalGroup(
+            frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(frmJASolicitudesCompraLayout.createSequentialGroup()
+                .addGap(10, 10, 10)
+                .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(frmJASolicitudesCompraLayout.createSequentialGroup()
+                        .addComponent(jLabel30, javax.swing.GroupLayout.PREFERRED_SIZE, 36, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(cbxJAEstado, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel31)
+                            .addComponent(btnJAActualizar))
+                        .addGap(18, 18, 18)
+                        .addComponent(jScrollPane7, javax.swing.GroupLayout.PREFERRED_SIZE, 85, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(frmJASolicitudesCompraLayout.createSequentialGroup()
+                        .addComponent(jLabel35, javax.swing.GroupLayout.PREFERRED_SIZE, 35, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(frmJASolicitudesCompraLayout.createSequentialGroup()
+                                .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(cbxJAProveedor, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel39))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(txfJAPrecioUnitario, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(jLabel36))
+                                .addGap(18, 18, 18)
+                                .addComponent(btnJARegistrarCotizacion, javax.swing.GroupLayout.PREFERRED_SIZE, 38, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel32, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel38, javax.swing.GroupLayout.PREFERRED_SIZE, 30, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addGroup(frmJASolicitudesCompraLayout.createSequentialGroup()
+                        .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(jLabel33)
+                            .addComponent(txfJANSolicitud, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel34)
+                            .addComponent(txfJAAreaSolicitante, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel37)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(jScrollPane8, javax.swing.GroupLayout.PREFERRED_SIZE, 62, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(12, 12, 12)
+                        .addComponent(jScrollPane9, javax.swing.GroupLayout.PREFERRED_SIZE, 87, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(frmJASolicitudesCompraLayout.createSequentialGroup()
+                        .addComponent(jScrollPane10, javax.swing.GroupLayout.PREFERRED_SIZE, 131, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(33, 33, 33)
+                        .addGroup(frmJASolicitudesCompraLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnJAGenerarCompra, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnJAEnviarProveedor, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnJACerrar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
+                .addContainerGap(22, Short.MAX_VALUE))
+        );
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setBackground(new java.awt.Color(244, 246, 245));
+        setResizable(false);
+
+        jLabel1.setBackground(new java.awt.Color(54, 134, 90));
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 24)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel1.setText("Inicio de Sesion");
+        jLabel1.setOpaque(true);
 
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel2.setText("Usuario:");
@@ -697,18 +1005,20 @@ public class frmLogin extends javax.swing.JFrame {
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.RIGHT);
         jLabel3.setText("Contraseña:");
 
-        btnLogin.setFont(new java.awt.Font("Segoe UI", 0, 18)); // NOI18N
-        btnLogin.setText("Aceptar");
+        btnLogin.setBackground(new java.awt.Color(54, 134, 90));
+        btnLogin.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        btnLogin.setForeground(new java.awt.Color(255, 255, 255));
+        btnLogin.setText("Entrar");
         btnLogin.addActionListener(this::btnLoginActionPerformed);
 
-        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imgs/Tambo_loginBG.png"))); // NOI18N
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/imgs/UlloaLogin.jpg"))); // NOI18N
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
-                .addGap(0, 6, Short.MAX_VALUE)
+                .addGap(0, 0, Short.MAX_VALUE)
                 .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 410, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -719,29 +1029,45 @@ public class frmLogin extends javax.swing.JFrame {
                 .addContainerGap())
         );
 
+        jLabel28.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel28.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel28.setText("Ulloa S.A.");
+
+        jLabel29.setForeground(new java.awt.Color(102, 102, 102));
+        jLabel29.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel29.setText("Solucion a sus Residuos Industriales");
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(23, 23, 23)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(txfUser, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(18, 18, 18)
-                                .addComponent(txfPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGap(36, 36, 36))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(46, 46, 46)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(jLabel28)
+                                .addGap(104, 104, 104))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(48, 48, 48))))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(23, 23, 23)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(18, 18, 18)
+                                    .addComponent(txfUser, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGroup(layout.createSequentialGroup()
+                                    .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 82, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGap(18, 18, 18)
+                                    .addComponent(txfPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 106, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jSeparator8, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel29, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(22, 22, 22)))
                 .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addContainerGap())
         );
@@ -749,8 +1075,10 @@ public class frmLogin extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(jLabel1)
-                .addGap(35, 35, 35)
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 52, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(12, 12, 12)
+                .addComponent(jSeparator8, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(txfUser, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -758,9 +1086,13 @@ public class frmLogin extends javax.swing.JFrame {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
                     .addComponent(txfPassword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(50, 50, 50)
+                .addGap(26, 26, 26)
                 .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 51, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(54, 54, 54))
+                .addGap(26, 26, 26)
+                .addComponent(jLabel28)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel29, javax.swing.GroupLayout.PREFERRED_SIZE, 16, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(14, 14, 14))
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
@@ -823,7 +1155,7 @@ public class frmLogin extends javax.swing.JFrame {
         //Abrimos la siguiente ventana de acuerdo al areae si se confirma el empleado
         if(band){
             switch(sesion_activa.nombreArea){
-                case "Jefe de administración" -> {
+                case "Jefe de Administración" -> {
                     this.frmJefeAdministracion.setVisible(true);
                     this.dispose();
                 }
@@ -955,10 +1287,26 @@ public class frmLogin extends javax.swing.JFrame {
         cargarProductos();
     }//GEN-LAST:event_ASmiCompraActionPerformed
     
+    //Para habilitar botones
+private void actualizarBotones() {
+    boolean haySolicitud = idSolicitudActual != -1 && this.tblSPDetalle.getRowCount() > 0;
+
+    // Solo se puede atender una solicitud que siga "Pendiente"
+    boolean pendiente = false;
+    int fila = this.tblSPSolicitudes.getSelectedRow();
+    if (fila != -1) {
+        pendiente = "Pendiente".equals(this.tblSPSolicitudes.getValueAt(fila, 4));
+    }
+
+    this.btnSPPrepararEntrega.setEnabled(haySolicitud && pendiente && !hayFaltantes);
+    this.btnSPGenerarSolicitudCompra.setEnabled(haySolicitud && pendiente && !hayFaltantes);
+}
+
+    
     private void btnCancelarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCancelarActionPerformed
         this.frmASSolicitar.setVisible(false);
     }//GEN-LAST:event_btnCancelarActionPerformed
-
+    
     private void btnEnviarSolicitudActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEnviarSolicitudActionPerformed
         DefaultTableModel modelo = (DefaultTableModel) this.tbSolicitud.getModel();
         cConnection cn = new cConnection();
@@ -1082,6 +1430,99 @@ public class frmLogin extends javax.swing.JFrame {
                 "Error", JOptionPane.ERROR_MESSAGE);
         }
     }
+    private void mostrarSolicitud() {
+        int fila = this.tblSPSolicitudes.getSelectedRow();
+        if (fila == -1) {            // no hay fila seleccionada (por ejemplo, tras Actualizar)
+            limpiarDatos();
+            return;
+        }
+        int idSolicitud = (Integer) this.tblSPSolicitudes.getValueAt(fila, 0);
+        cargarCabecera(idSolicitud);
+        cargarDetalle(idSolicitud);
+        idSolicitudActual = idSolicitud;
+        actualizarBotones();
+    }
+    
+    private int idSolicitudActual = -1;      // -1 = no hay solicitud seleccionada
+    private boolean hayFaltantes = false;
+    private void cargarCabecera(int idSolicitud) {
+    String sql = "SELECT s.Fecha, a.nombreArea, u.Usuario, s.Motivo "
+               + "FROM Solicitud s, Area a, Usuarios u "
+               + "WHERE s.idArea = a.idArea AND s.idUsuario = u.idUsuario "
+               + "AND s.IdSolicitud = ?";
+    try {
+        cConnection cn = new cConnection();
+        try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sql)) {
+            ps.setInt(1, idSolicitud);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    this.txfSPNSolicitud.setText(String.valueOf(idSolicitud));
+                    this.txfSPFechaSolicitada.setText(rs.getDate("Fecha").toLocalDate().format(DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+                    this.txfSPAreaSolicitante.setText(rs.getString("nombreArea"));
+                    this.txfSPSolicitante.setText(rs.getString("Usuario"));
+                    this.txaSPMotivo.setText(rs.getString("Motivo"));
+                }
+            }
+        }
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this, "No se pudieron cargar los datos:\n" + ex.getMessage(),
+            "Error", JOptionPane.ERROR_MESSAGE);
+    }
+}
+    private void cargarDetalle(int idSolicitud) {
+    DefaultTableModel modelo = (DefaultTableModel) this.tblSPDetalle.getModel();
+    modelo.setRowCount(0);
+    int faltantes = 0;
+
+    String sql = "SELECT d.codigoProducto, p.nombre, p.tipo, d.cantidad, p.stock "
+               + "FROM DETALLE_SOLICITUD d, Producto p "
+               + "WHERE d.codigoProducto = p.codigoProducto AND d.idSolicitud = ?";
+    try {
+        cConnection cn = new cConnection();
+        try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sql)) {
+            ps.setInt(1, idSolicitud);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    int pedida = rs.getInt("cantidad");
+                    int stock  = rs.getInt("stock");
+
+                    // La disponibilidad se calcula aquí
+                    String disponibilidad;
+                    if (stock >= pedida) {
+                        disponibilidad = "Suficiente";
+                    } else {
+                        disponibilidad = "Falta " + (pedida - stock);
+                        faltantes++;
+                    }
+
+                    modelo.addRow(new Object[] {
+                        rs.getString("codigoProducto"),
+                        rs.getString("nombre"),
+                        rs.getString("tipo"),
+                        pedida,
+                        stock,
+                        disponibilidad
+                    });
+                }
+            }
+        }
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this, "No se pudo cargar el detalle:\n" + ex.getMessage(),
+            "Error", JOptionPane.ERROR_MESSAGE);
+    }
+}
+    private void limpiarDatos() {
+        this.txfSPNSolicitud.setText("");
+        this.txfSPFechaSolicitada.setText("");
+        this.txfArea.setText("");
+        this.txfSPSolicitante.setText("");
+        this.txaSPMotivo.setText("");
+        ((DefaultTableModel) this.tblSPDetalle.getModel()).setRowCount(0);
+        idSolicitudActual = -1;
+        hayFaltantes = false;
+        // lblResumen.setText("");
+        actualizarBotones();
+    }
     
     private void ALmiPendientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ALmiPendientesActionPerformed
         this.frmALSolicitudesPendiente.setVisible(true);
@@ -1099,16 +1540,780 @@ public class frmLogin extends javax.swing.JFrame {
         this.tblSPSolicitudes.setDefaultEditor(Object.class, null);
         
         cargarSolicitudes();
+        actualizarBotones();
         
+    this.tblSPDetalle.setDefaultEditor(Object.class, null);
+    // Reacciona al seleccionar una fila (con clic o con las flechas del teclado)
+    this.tblSPSolicitudes.getSelectionModel().addListSelectionListener(e -> {
+        if (!e.getValueIsAdjusting()) {
+            mostrarSolicitud();
+        }
+    });
     }//GEN-LAST:event_ALmiPendientesActionPerformed
 
     private void btnSPActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSPActualizarActionPerformed
         cargarSolicitudes();
     }//GEN-LAST:event_btnSPActualizarActionPerformed
 
-    private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
+    private void btnSPCerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSPCerrarActionPerformed
         this.frmALSolicitudesPendiente.dispose();
-    }//GEN-LAST:event_jButton3ActionPerformed
+    }//GEN-LAST:event_btnSPCerrarActionPerformed
+
+    private void btnSPPrepararEntregaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSPPrepararEntregaActionPerformed
+        int op = JOptionPane.showConfirmDialog(this,
+            "¿Preparar la entrega de la solicitud N° " + idSolicitudActual + "?\n"
+          + "Se descontará el stock de los productos.",
+            "Confirmar entrega", JOptionPane.YES_NO_OPTION);
+    if (op != JOptionPane.YES_OPTION) {
+        return;
+    }
+
+    DefaultTableModel modelo = (DefaultTableModel) this.tblSPDetalle.getModel();
+    cConnection cn = new cConnection();
+    if (cn.ObtenerConexion() == null) {
+        JOptionPane.showMessageDialog(this, "No hay conexión con la base de datos.");
+        return;
+    }
+
+    try {
+        cn.ObtenerConexion().setAutoCommit(false);   // transacción: se descuenta todo o nada
+
+        // Descontar el stock de cada producto. La condición "stock >= ?" evita
+        // quedar en negativo si otra persona retiró stock mientras tenías la ventana abierta.
+        String sqlStock = "UPDATE Producto SET stock = stock - ? "
+                        + "WHERE codigoProducto = ? AND stock >= ?";
+        try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sqlStock)) {
+            for (int i = 0; i < modelo.getRowCount(); i++) {
+                String codigo = (String) modelo.getValueAt(i, 0);
+                int cantidad = (Integer) modelo.getValueAt(i, 3);
+                ps.setInt(1, cantidad);
+                ps.setString(2, codigo);
+                ps.setInt(3, cantidad);
+                if (ps.executeUpdate() != 1) {
+                    throw new SQLException("El stock de " + codigo
+                            + " cambió y ya no alcanza. Actualice la lista e intente de nuevo.");
+                }
+            }
+        }
+
+        // Marcar la solicitud como atendida
+        String sqlEstado = "UPDATE Solicitud SET Estado = 'Atendida' WHERE IdSolicitud = ?";
+        try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sqlEstado)) {
+            ps.setInt(1, idSolicitudActual);
+            ps.executeUpdate();
+        }
+
+        cn.ObtenerConexion().commit();
+        JOptionPane.showMessageDialog(this, "Entrega preparada. Solicitud marcada como Atendida.");
+        cargarSolicitudes();   // recarga la lista de arriba (paso 1)
+        limpiarDatos();        // vacía los datos y apaga los botones
+
+    } catch (SQLException ex) {
+        try {
+            cn.ObtenerConexion().rollback();
+        } catch (SQLException ignorar) {
+        }
+        JOptionPane.showMessageDialog(this, "No se pudo preparar la entrega:\n" + ex.getMessage(),
+                "Error", JOptionPane.ERROR_MESSAGE);
+    } finally {
+        try {
+            cn.ObtenerConexion().setAutoCommit(true);
+        } catch (SQLException ignorar) {
+        }
+    }
+    }//GEN-LAST:event_btnSPPrepararEntregaActionPerformed
+
+    private void btnSPGenerarSolicitudCompraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSPGenerarSolicitudCompraActionPerformed
+        int op = JOptionPane.showConfirmDialog(this,
+                "Hay productos sin stock suficiente.\n"
+              + "¿Enviar la solicitud N° " + idSolicitudActual + " a compras?",
+                "Confirmar solicitud de compra", JOptionPane.YES_NO_OPTION);
+        if (op != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        String sql = "UPDATE Solicitud SET Estado = 'En compra' "
+                   + "WHERE IdSolicitud = ? AND Estado = 'Pendiente'";
+        try {
+            cConnection cn = new cConnection();
+            try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sql)) {
+                ps.setInt(1, idSolicitudActual);
+                if (ps.executeUpdate() == 1) {
+                    JOptionPane.showMessageDialog(this, "Solicitud enviada a compras.");
+                } else {
+                    JOptionPane.showMessageDialog(this,
+                            "La solicitud ya no estaba pendiente. Actualice la lista.");
+                }
+            }
+            cargarSolicitudes();
+            limpiarDatos();
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "No se pudo enviar a compras:\n" + ex.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnSPGenerarSolicitudCompraActionPerformed
+// EJECUCION DEL FRMJASOLICITUDES _____________________________________________________
+    private int idSolicitudActualJA = -1;
+        
+    // ---------- 3. Tabla de solicitudes (igual que en la ventana del asistente) ----------
+private void cargarSolicitudesJA() {
+    DefaultTableModel modelo = (DefaultTableModel) this.tblJASolicitudes.getModel();
+    modelo.setRowCount(0);
+
+    String estado = (String) this.cbxJAEstado.getSelectedItem();
+    System.out.println(estado);
+    boolean filtrar = estado != null && !estado.equals("Todas");
+
+    String sql = "SELECT s.IdSolicitud, s.Fecha, a.nombreArea, u.Usuario, s.Estado "
+               + "FROM Solicitud s, Area a, Usuarios u "
+               + "WHERE s.idArea = a.idArea AND s.idUsuario = u.idUsuario ";
+    if (filtrar) {
+        sql += "AND s.Estado = ? ";
+    }
+    sql += "ORDER BY s.IdSolicitud DESC";
+
+    DateTimeFormatter fmt = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    try {
+        cConnection cn = new cConnection();
+        try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sql)) {
+            if (filtrar) {
+                ps.setString(1, estado);
+            }
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    modelo.addRow(new Object[] {
+                        rs.getInt("IdSolicitud"),
+                        rs.getDate("Fecha").toLocalDate().format(fmt),
+                        rs.getString("nombreArea"),
+                        rs.getString("Usuario"),
+                        rs.getString("Estado")
+                    });
+                }
+            }
+        }
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this, "No se pudieron cargar las solicitudes:\n" + ex.getMessage(),
+            "Error", JOptionPane.ERROR_MESSAGE);
+    }
+}
+    
+    // ---------- 4. Qué hacer cuando cambia la selección ----------
+private void mostrarSolicitudJA() {
+    int fila = this.tblJASolicitudes.getSelectedRow();
+    if (fila == -1) {
+        limpiarDatosJA();
+        return;
+    }
+    int idSolicitud = (Integer) this.tblJASolicitudes.getValueAt(fila, 0);
+    idOrdenActualJA = buscarOrdenGenerada(idSolicitud);
+    cargarCabeceraJA(idSolicitud);
+    cargarProductosAComprar(idSolicitud);
+    cargarCotizacionesJA(idSolicitudActualJA);
+    idSolicitudActualJA = idSolicitud;
+}
+    
+    // ---------- 5. N° de solicitud, área y motivo ----------
+private void cargarCabeceraJA(int idSolicitud) {
+    String sql = "SELECT a.nombreArea, s.Motivo "
+               + "FROM Solicitud s, Area a "
+               + "WHERE s.idArea = a.idArea AND s.IdSolicitud = ?";
+    try {
+        cConnection cn = new cConnection();
+        try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sql)) {
+            ps.setInt(1, idSolicitud);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    this.txfJANSolicitud.setText(String.valueOf(idSolicitud));
+                    this.txfJAAreaSolicitante.setText(rs.getString("nombreArea"));
+                    this.txaJAMotivo.setText(rs.getString("Motivo"));
+                }
+            }
+        }
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this, "No se pudieron cargar los datos:\n" + ex.getMessage(),
+            "Error", JOptionPane.ERROR_MESSAGE);
+    }
+}
+    
+    // ---------- 6. Solo los productos que FALTAN (pedido > stock) ----------
+    private void cargarProductosAComprar(int idSolicitud) {
+        DefaultTableModel modelo = (DefaultTableModel) this.tblJAProductosComprar.getModel();
+        modelo.setRowCount(0);
+
+        String sql = "SELECT d.codigoProducto, p.nombre, p.tipo, d.cantidad, p.stock "
+                   + "FROM DETALLE_SOLICITUD d, Producto p "
+                   + "WHERE d.codigoProducto = p.codigoProducto "
+                   + "AND d.idSolicitud = ? AND d.cantidad > p.stock";
+        try {
+            cConnection cn = new cConnection();
+            try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sql)) {
+                ps.setInt(1, idSolicitud);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        int pedida = rs.getInt("cantidad");
+                        int stock  = rs.getInt("stock");
+                        modelo.addRow(new Object[] {
+                            rs.getString("codigoProducto"),
+                            rs.getString("nombre"),
+                            rs.getString("tipo"),
+                            pedida,
+                            stock,
+                            pedida - stock      // cantidad a comprar: se calcula, no se guarda
+                        });
+                    }
+                }
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "No se pudieron cargar los productos:\n" + ex.getMessage(),
+                "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }
+    
+    private void limpiarDatosJA() {
+        this.txfJANSolicitud.setText("");
+        this.txfJAAreaSolicitante.setText("");
+        this.txaJAMotivo.setText("");
+        ((DefaultTableModel) this.tblJAProductosComprar.getModel()).setRowCount(0);
+        ((DefaultTableModel) this.tblJACotizacion.getModel()).setRowCount(0);
+         this.txfJAPrecioUnitario.setText("");
+        idSolicitudActualJA = -1;
+        ((DefaultTableModel) this.tblJAResumenSeleccion.getModel()).setRowCount(0);
+        idsProveedorResumen.clear();
+        actualizarBotonesJA();
+    }
+    
+    // ---------- 3. Cargar el combo desde la tabla PROVEEDOR ----------
+private void cargarProveedoresJA() {
+    this.cbxJAProveedor.removeAllItems();
+    String sql = "SELECT idProveedor, razonSocial FROM PROVEEDOR ORDER BY razonSocial";
+    try {
+        cConnection cn = new cConnection();
+        try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                this.cbxJAProveedor.addItem(new ProveedorItem(
+                    rs.getInt("idProveedor"),
+                    rs.getString("razonSocial")));
+            }
+        }
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this, "No se pudieron cargar los proveedores:\n" + ex.getMessage(),
+            "Error", JOptionPane.ERROR_MESSAGE);
+    }
+}
+
+    private static class FilaResumen {
+        int idProveedor;
+        String proveedor;
+        int cotizados = 0;
+        BigDecimal total = BigDecimal.ZERO;
+    }
+    
+    private final List<Integer> idsProveedorResumen = new ArrayList<>();
+    
+    // ---------- 3. Calcular y mostrar el resumen ----------
+    // Los totales NO se guardan en la base: se calculan con las cotizaciones y con la
+    // columna "Cantidad a comprar" que ya está en pantalla.
+    private void cargarResumenJA(int idSolicitud) {
+        DefaultTableModel modelo = (DefaultTableModel) this.tblJAResumenSeleccion.getModel();
+        modelo.setRowCount(0);
+        idsProveedorResumen.clear();
+
+        // a) Cantidad a comprar de cada producto (sale de la tabla de productos)
+        Map<String, Integer> aComprar = new HashMap<>();
+        DefaultTableModel mp = (DefaultTableModel) this.tblJAProductosComprar.getModel();
+        for (int i = 0; i < mp.getRowCount(); i++) {
+            aComprar.put((String) mp.getValueAt(i, 0), (Integer) mp.getValueAt(i, 5));
+        }
+        final int totalProductos = aComprar.size();
+
+        // b) Leer las cotizaciones de la solicitud y sumar por proveedor
+        String sql = "SELECT c.idProveedor, v.razonSocial, c.codigoProducto, c.PrecioUnitario "
+                   + "FROM Cotizacion c, PROVEEDOR v "
+                   + "WHERE c.idProveedor = v.idProveedor AND c.idSolicitud = ?";
+        Map<Integer, FilaResumen> porProveedor = new LinkedHashMap<>();
+        try {
+            cConnection cn = new cConnection();
+            try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sql)) {
+                ps.setInt(1, idSolicitud);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        Integer cantidad = aComprar.get(rs.getString("codigoProducto"));
+                        if (cantidad == null) {
+                            continue;   // cotización de un producto que ya no hay que comprar
+                        }
+                        final int idProv = rs.getInt("idProveedor");
+                        final String nombre = rs.getString("razonSocial");
+                        FilaResumen f = porProveedor.computeIfAbsent(idProv, k -> {
+                            FilaResumen nueva = new FilaResumen();
+                            nueva.idProveedor = k;
+                            nueva.proveedor = nombre;
+                            return nueva;
+                        });
+                        f.cotizados++;
+                        f.total = f.total.add(
+                            rs.getBigDecimal("PrecioUnitario").multiply(BigDecimal.valueOf(cantidad)));
+                    }
+                }
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "No se pudo calcular el resumen:\n" + ex.getMessage(),
+                "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+        }
+
+        // c) Ordenar: primero los "Completo", y dentro de cada grupo del más barato al más caro
+        List<FilaResumen> lista;
+        lista = new ArrayList<>(porProveedor.values());
+        lista.sort((a, b) -> {
+            boolean ca = a.cotizados == totalProductos;
+            boolean cb = b.cotizados == totalProductos;
+            if (ca != cb) {
+                return ca ? -1 : 1;
+            }
+            return a.total.compareTo(b.total);
+        });
+
+        // d) Llenar la tabla
+        for (FilaResumen f : lista) {
+            modelo.addRow(new Object[] {
+                f.proveedor,
+                f.cotizados + " de " + totalProductos,
+                String.format("%.2f", f.total),
+                f.cotizados == totalProductos ? "Completo" : "Incompleto"
+            });
+            idsProveedorResumen.add(f.idProveedor);
+        }
+        actualizarBotonesJA();
+    }
+    
+    // ---------- 4. Cuándo se puede generar la orden ----------
+    // Solo si hay un proveedor seleccionado en el resumen, su estado es "Completo"
+    // y la solicitud sigue "En compra".
+    private void actualizarBotonesJA() {
+        boolean completo = false;
+        int fila = this.tblJAResumenSeleccion.getSelectedRow();
+        if (fila != -1) {
+            completo = "Completo".equals(this.tblJAResumenSeleccion.getValueAt(fila, 3));
+        }
+
+        boolean enCompra = false;
+        int filaSol = this.tblJAResumenSeleccion.getSelectedRow();
+        if (filaSol != -1) {
+            enCompra = "En compra".equals(this.tblJASolicitudes.getValueAt(filaSol, 4));
+        }
+
+        boolean hayOrden = idOrdenActualJA != -1;
+
+        // Generar: proveedor "Completo" elegido, solicitud "En compra" y sin orden previa
+        this.btnJAGenerarCompra.setEnabled(completo && enCompra && !hayOrden);
+        // Enviar: solo cuando ya existe una orden generada sin enviar
+        this.btnJAEnviarProveedor.setEnabled(hayOrden && enCompra);
+    }
+    
+    
+    // Abrimos el frmJASolicitudesCompra - Funciona como constructor _________________________________________
+    private void JAmiSolicitudesPendientesActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_JAmiSolicitudesPendientesActionPerformed
+        this.frmJASolicitudesCompra.setVisible(true);
+        
+        // Estados del combo (ajústalos a los que usen en su flujo)
+        this.cbxJAEstado.removeAllItems();
+        this.cbxJAEstado.addItem("En compra");
+        this.cbxJAEstado.addItem("Orden enviada");
+        this.cbxJAEstado.addItem("Todas");
+        this.cbxJAEstado.setSelectedItem("En compra");
+
+        // Datos de la solicitud: solo lectura
+        this.txfJANSolicitud.setEditable(false);
+        this.txfJAAreaSolicitante.setEditable(false);
+        this.txaJAMotivo.setEditable(false);
+
+        // Tablas: una fila seleccionable y celdas no editables
+        this.tblJASolicitudes.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+        this.tblJASolicitudes.setDefaultEditor(Object.class, null);
+        this.tblJAProductosComprar.setDefaultEditor(Object.class, null);
+
+        // Reacciona al seleccionar una fila (clic o flechas del teclado)
+        this.tblJASolicitudes.getSelectionModel().addListSelectionListener(e -> {
+            if (!e.getValueIsAdjusting()) {
+                mostrarSolicitudJA();
+            }
+        });
+        cargarSolicitudesJA();
+        
+        this.tblJACotizacion.setDefaultEditor(Object.class, null);
+        cargarProveedoresJA();
+        
+       this.tblJAResumenSeleccion.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
+       this.tblJAResumenSeleccion.setDefaultEditor(Object.class, null);
+       this.tblJAResumenSeleccion.getSelectionModel().addListSelectionListener(e -> {
+           if (!e.getValueIsAdjusting()) {
+               actualizarBotonesJA();
+           }
+       });
+       this.btnJAGenerarCompra.setEnabled(false);
+       this.btnJAEnviarProveedor.setEnabled(false);      // se habilitará en el paso 4
+    }//GEN-LAST:event_JAmiSolicitudesPendientesActionPerformed
+
+    private void btnJAActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJAActualizarActionPerformed
+        this.cargarSolicitudesJA();
+    }//GEN-LAST:event_btnJAActualizarActionPerformed
+
+    private void btnJACerrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJACerrarActionPerformed
+        this.frmJASolicitudesCompra.dispose();
+    }//GEN-LAST:event_btnJACerrarActionPerformed
+
+    
+    // ---------- 5. Tabla de cotizaciones de la solicitud ----------
+private void cargarCotizacionesJA(int idSolicitud) {
+    DefaultTableModel modelo = (DefaultTableModel) this.tblJACotizacion.getModel();
+    modelo.setRowCount(0);
+
+    String sql = "SELECT p.nombre, v.razonSocial, c.PrecioUnitario "
+               + "FROM Cotizacion c, Producto p, PROVEEDOR v "
+               + "WHERE c.codigoProducto = p.codigoProducto AND c.idProveedor = v.idProveedor "
+               + "AND c.idSolicitud = ? "
+               + "ORDER BY p.nombre, c.PrecioUnitario";
+    try {
+        cConnection cn = new cConnection();
+        try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sql)) {
+            ps.setInt(1, idSolicitud);
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    modelo.addRow(new Object[] {
+                        rs.getString("nombre"),
+                        rs.getString("razonSocial"),
+                        String.format("%.2f", rs.getBigDecimal("PrecioUnitario"))
+                    });
+                }
+            }
+        }
+    } catch (SQLException ex) {
+        JOptionPane.showMessageDialog(this, "No se pudieron cargar las cotizaciones:\n" + ex.getMessage(),
+            "Error", JOptionPane.ERROR_MESSAGE);
+    }
+    cargarResumenJA(idSolicitud);
+}
+    private void btnJARegistrarCotizacionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJARegistrarCotizacionActionPerformed
+        // Validaciones
+        if (idSolicitudActualJA == -1) {
+            JOptionPane.showMessageDialog(this, "Seleccione primero una solicitud.");
+            return;
+        }
+        int fila = this.tblJAProductosComprar.getSelectedRow();
+        if (fila == -1) {
+            JOptionPane.showMessageDialog(this, "Seleccione en la tabla el producto que va a cotizar.");
+            return;
+        }
+        ProveedorItem prov = (ProveedorItem) this.cbxJAProveedor.getSelectedItem();
+        if (prov == null) {
+            JOptionPane.showMessageDialog(this, "Seleccione un proveedor.");
+            return;
+        }
+        BigDecimal precio;
+        try {
+            precio = new BigDecimal(this.txfJAPrecioUnitario.getText().trim().replace(',', '.'));
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Escriba un precio válido (por ejemplo 2.50).");
+            this.txfJAPrecioUnitario.requestFocus();
+            return;
+        }
+        if (precio.signum() <= 0) {
+            JOptionPane.showMessageDialog(this, "El precio debe ser mayor que 0.");
+            this.txfJAPrecioUnitario.requestFocus();
+            return;
+        }
+
+        String codigo = (String) this.tblJAProductosComprar.getValueAt(fila, 0);
+
+        // Si ya existe una cotización de ese proveedor para ese producto, se ACTUALIZA el precio;
+        // si no existe, se inserta una nueva (así no se duplican filas).
+        String sqlUpdate = "UPDATE Cotizacion SET PrecioUnitario = ? "
+                         + "WHERE idSolicitud = ? AND idProveedor = ? AND codigoProducto = ?";
+        String sqlInsert = "INSERT INTO Cotizacion (idSolicitud, idProveedor, codigoProducto, PrecioUnitario) "
+                         + "VALUES (?, ?, ?, ?)";
+        try {
+            cConnection cn = new cConnection();
+
+            int filasActualizadas;
+            try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sqlUpdate)) {
+                ps.setBigDecimal(1, precio);
+                ps.setInt(2, idSolicitudActualJA);
+                ps.setInt(3, prov.id);
+                ps.setString(4, codigo);
+                filasActualizadas = ps.executeUpdate();
+            }
+            if (filasActualizadas == 0) {
+                try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sqlInsert)) {
+                    ps.setInt(1, idSolicitudActualJA);
+                    ps.setInt(2, prov.id);
+                    ps.setString(3, codigo);
+                    ps.setBigDecimal(4, precio);
+                    ps.executeUpdate();
+                }
+            }
+
+            this.txfJAPrecioUnitario.setText("");
+            cargarCotizacionesJA(idSolicitudActualJA);
+
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "No se pudo registrar la cotización:\n" + ex.getMessage(),
+                "Error", JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_btnJARegistrarCotizacionActionPerformed
+//____________________________________________________________________________________________________
+    private int idOrdenActualJA = -1;
+    
+    private int buscarOrdenGenerada(int idSolicitud) {
+        String sql = "SELECT idOrden FROM ORDENCOMPRA WHERE idSolicitud = ? AND estado = 'Generada'";
+        try {
+            cConnection cn = new cConnection();
+            try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sql)) {
+                ps.setInt(1, idSolicitud);
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next()) {
+                        return rs.getInt("idOrden");
+                    }
+                }
+            }
+        } catch (SQLException ex) {
+            JOptionPane.showMessageDialog(this, "No se pudo consultar la orden:\n" + ex.getMessage(),
+                "Error", JOptionPane.ERROR_MESSAGE);
+        }
+        return -1;
+    }
+    
+    
+    
+    private void btnJAGenerarCompraActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJAGenerarCompraActionPerformed
+        int fila = this.tblJAResumenSeleccion.getSelectedRow();
+        if (fila == -1 || idSolicitudActualJA == -1) {
+            return;
+        }
+        int idProveedor = idsProveedorResumen.get(fila);
+        String nombreProveedor = (String) this.tblJAResumenSeleccion.getValueAt(fila, 0);
+        String totalTexto = (String) this.tblJAResumenSeleccion.getValueAt(fila, 2);
+
+        int op = JOptionPane.showConfirmDialog(this,
+                "¿Generar la orden de compra a " + nombreProveedor + "\n"
+              + "por un total de S/ " + totalTexto + "?",
+                "Confirmar orden de compra", JOptionPane.YES_NO_OPTION);
+        if (op != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        DefaultTableModel mp = (DefaultTableModel) this.tblJAProductosComprar.getModel();
+        cConnection cn = new cConnection();
+        if (cn.ObtenerConexion() == null) {
+            JOptionPane.showMessageDialog(this, "No hay conexión con la base de datos.");
+            return;
+        }
+
+        try {
+            cn.ObtenerConexion().setAutoCommit(false);   // transacción
+
+            // a) Precios cotizados por ESE proveedor para esta solicitud
+            Map<String, BigDecimal> precios = new HashMap<>();
+            String sqlPrecios = "SELECT codigoProducto, PrecioUnitario FROM Cotizacion "
+                              + "WHERE idSolicitud = ? AND idProveedor = ?";
+            try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sqlPrecios)) {
+                ps.setInt(1, idSolicitudActualJA);
+                ps.setInt(2, idProveedor);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        precios.put(rs.getString("codigoProducto"), rs.getBigDecimal("PrecioUnitario"));
+                    }
+                }
+            }
+
+            // b) Total de la orden = suma de (cantidad a comprar x precio)
+            BigDecimal total = BigDecimal.ZERO;
+            for (int i = 0; i < mp.getRowCount(); i++) {
+                String codigo = (String) mp.getValueAt(i, 0);
+                int cantidad = (Integer) mp.getValueAt(i, 5);
+                BigDecimal precio = precios.get(codigo);
+                if (precio == null) {
+                    throw new SQLException("Falta el precio de " + codigo + " para este proveedor.");
+                }
+                total = total.add(precio.multiply(BigDecimal.valueOf(cantidad)));
+            }
+
+            // c) Cabecera de la orden y recuperar el número que asigna Access
+            String sqlCabecera = "INSERT INTO ORDENCOMPRA (fecha, idSolicitud, idProveedor, idUsuario, total, estado) "
+                               + "VALUES (?, ?, ?, ?, ?, 'Generada')";
+            int idOrden = -1;
+            try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sqlCabecera, Statement.RETURN_GENERATED_KEYS)) {
+                ps.setDate(1, java.sql.Date.valueOf(LocalDate.now()));
+                ps.setInt(2, idSolicitudActualJA);
+                ps.setInt(3, idProveedor);
+                ps.setInt(4, sesion_activa.idUsuario);
+                ps.setBigDecimal(5, total);
+                ps.executeUpdate();
+                try (ResultSet keys = ps.getGeneratedKeys()) {
+                    if (keys.next()) {
+                        idOrden = keys.getInt(1);
+                    }
+                }
+            }
+            if (idOrden == -1) {   // plan B (misma conexión, justo después del INSERT)
+                try (Statement st = cn.ObtenerConexion().createStatement();
+                     ResultSet rs = st.executeQuery("SELECT @@IDENTITY")) {
+                    if (rs.next()) {
+                        idOrden = rs.getInt(1);
+                    }
+                }
+            }
+            if (idOrden == -1) {
+                throw new SQLException("No se pudo obtener el número de la orden.");
+            }
+
+            // d) Un detalle por cada producto a comprar
+            String sqlDetalle = "INSERT INTO DETALLE_ORDEN_COMPRA (idOrden, codigoProducto, cantidad, precioUnitario) "
+                              + "VALUES (?, ?, ?, ?)";
+            try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sqlDetalle)) {
+                for (int i = 0; i < mp.getRowCount(); i++) {
+                    String codigo = (String) mp.getValueAt(i, 0);
+                    ps.setInt(1, idOrden);
+                    ps.setString(2, codigo);
+                    ps.setInt(3, (Integer) mp.getValueAt(i, 5));
+                    ps.setBigDecimal(4, precios.get(codigo));
+                    ps.executeUpdate();
+                }
+            }
+
+            cn.ObtenerConexion().commit();
+            idOrdenActualJA = idOrden;
+            JOptionPane.showMessageDialog(this, "Orden de compra N° " + idOrden + " generada correctamente.");
+            actualizarBotonesJA();   // apaga "Generar" y habilita "Enviar al proveedor"
+
+        } catch (SQLException ex) {
+            try {
+                cn.ObtenerConexion().rollback();
+            } catch (SQLException ignorar) {
+            }
+            JOptionPane.showMessageDialog(this, "No se pudo generar la orden:\n" + ex.getMessage(),
+                "Error", JOptionPane.ERROR_MESSAGE);
+        } finally {
+            try {
+                cn.ObtenerConexion().setAutoCommit(true);
+            } catch (SQLException ignorar) {
+            }
+        }
+    }//GEN-LAST:event_btnJAGenerarCompraActionPerformed
+
+    // ---------- 2. (OPCIONAL) Abrir el correo con la orden ya escrita ----------
+    // Solo abre la ventana de redactar mensaje del programa de correo que tenga el equipo;
+    // el usuario revisa y pulsa "Enviar". Si no hay programa de correo configurado, avisa.
+    private void abrirCorreoProveedor(int idOrden) {
+        String sql = "SELECT v.razonSocial, v.correo, p.nombre, d.cantidad, d.precioUnitario "
+                   + "FROM ORDENCOMPRA o, PROVEEDOR v, DETALLE_ORDEN_COMPRA d, Producto p "
+                   + "WHERE o.idProveedor = v.idProveedor AND d.idOrden = o.idOrden "
+                   + "AND d.codigoProducto = p.codigoProducto AND o.idOrden = ?";
+        try {
+            String correo = null;
+            String razonSocial = "";
+            StringBuilder detalle = new StringBuilder();
+
+            cConnection cn = new cConnection();
+            try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sql)) {
+                ps.setInt(1, idOrden);
+                try (ResultSet rs = ps.executeQuery()) {
+                    while (rs.next()) {
+                        correo = rs.getString("correo");
+                        razonSocial = rs.getString("razonSocial");
+                        detalle.append("- ").append(rs.getString("nombre"))
+                               .append(": ").append(rs.getInt("cantidad"))
+                               .append(" unidades a S/ ")
+                               .append(String.format("%.2f", rs.getBigDecimal("precioUnitario")))
+                               .append("\n");
+                    }
+                }
+            }
+            if (correo == null || correo.trim().isEmpty()) {
+                return;   // el proveedor no tiene correo registrado
+            }
+
+            String asunto = "Orden de compra " + idOrden + " - Ulloa S.A.";
+            String cuerpo = "Estimados " + razonSocial + ",\n\n"
+                          + "Solicitamos el siguiente pedido:\n\n" + detalle
+                          + "\nQuedamos atentos a su confirmacion.\nSaludos cordiales.";
+
+            if (Desktop.isDesktopSupported() && Desktop.getDesktop().isSupported(Desktop.Action.MAIL)) {
+                Desktop.getDesktop().mail(
+                    new URI("mailto", correo + "?subject=" + asunto + "&body=" + cuerpo, null));
+            }
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(this, "No se pudo abrir el programa de correo:\n" + ex.getMessage());
+        }
+    }
+    
+    private void btnJAEnviarProveedorActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJAEnviarProveedorActionPerformed
+            if (idOrdenActualJA == -1 || idSolicitudActualJA == -1) {
+            return;
+        }
+        int idOrden = idOrdenActualJA;
+
+        int op = JOptionPane.showConfirmDialog(this,
+                "¿Enviar la orden de compra N° " + idOrden + " al proveedor?\n"
+              + "La solicitud pasará al estado \"Orden enviada\".",
+                "Confirmar envío", JOptionPane.YES_NO_OPTION);
+        if (op != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        cConnection cn = new cConnection();
+        if (cn.ObtenerConexion() == null) {
+            JOptionPane.showMessageDialog(this, "No hay conexión con la base de datos.");
+            return;
+        }
+
+        try {
+            cn.ObtenerConexion().setAutoCommit(false);   // transacción: se cambian los dos estados o ninguno
+
+            // a) La orden pasa de "Generada" a "Enviada"
+            String sqlOrden = "UPDATE ORDENCOMPRA SET estado = 'Enviada' "
+                            + "WHERE idOrden = ? AND estado = 'Generada'";
+            try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sqlOrden)) {
+                ps.setInt(1, idOrden);
+                if (ps.executeUpdate() != 1) {
+                    throw new SQLException("La orden ya no estaba en estado Generada. Actualice la lista.");
+                }
+            }
+
+            // b) La solicitud pasa de "En compra" a "Orden enviada"
+            String sqlSolicitud = "UPDATE Solicitud SET Estado = 'Orden enviada' "
+                                + "WHERE IdSolicitud = ? AND Estado = 'En compra'";
+            try (PreparedStatement ps = cn.ObtenerConexion().prepareStatement(sqlSolicitud)) {
+                ps.setInt(1, idSolicitudActualJA);
+                if (ps.executeUpdate() != 1) {
+                    throw new SQLException("La solicitud ya no estaba en compra. Actualice la lista.");
+                }
+            }
+
+            cn.ObtenerConexion().commit();
+            JOptionPane.showMessageDialog(this, "Orden de compra N° " + idOrden + " enviada al proveedor.");
+
+            // (opcional) abrir el programa de correo con la orden redactada:
+            // abrirCorreoProveedor(idOrden);
+
+            idOrdenActualJA = -1;
+            cargarSolicitudes();   // la solicitud ya no aparece en "En compra"
+            limpiarDatos();        // vacía datos, tablas y apaga los botones
+
+        } catch (SQLException ex) {
+            try {
+                cn.ObtenerConexion().rollback();
+            } catch (SQLException ignorar) {
+            }
+            JOptionPane.showMessageDialog(this, "No se pudo enviar la orden:\n" + ex.getMessage(),
+                "Error", JOptionPane.ERROR_MESSAGE);
+        } finally {
+            try {
+                cn.ObtenerConexion().setAutoCommit(true);
+            } catch (SQLException ignorar) {
+            }
+        }
+    }//GEN-LAST:event_btnJAEnviarProveedorActionPerformed
 
     /**
      * @param args the command line arguments
@@ -1144,27 +2349,33 @@ public class frmLogin extends javax.swing.JFrame {
     private javax.swing.JMenuItem ASmiCompra;
     private javax.swing.JMenuItem ASmiSalir;
     private javax.swing.JMenuItem JAmiCerrarSesion;
-    private javax.swing.JMenuItem JAmiOrdenCompra;
     private javax.swing.JMenuItem JAmiSalir;
     private javax.swing.JMenuItem JAmiSolicitudesPendientes;
     private javax.swing.JButton btnAgregar;
     private javax.swing.JButton btnCancelar;
     private javax.swing.JButton btnEnviarSolicitud;
+    private javax.swing.JButton btnJAActualizar;
+    private javax.swing.JButton btnJACerrar;
+    private javax.swing.JButton btnJAEnviarProveedor;
+    private javax.swing.JButton btnJAGenerarCompra;
+    private javax.swing.JButton btnJARegistrarCotizacion;
     private javax.swing.JButton btnLimpiar;
     private javax.swing.JButton btnLogin;
     private javax.swing.JButton btnSPActualizar;
+    private javax.swing.JButton btnSPCerrar;
+    private javax.swing.JButton btnSPGenerarSolicitudCompra;
+    private javax.swing.JButton btnSPPrepararEntrega;
     private javax.swing.JComboBox<String> cbxEstado;
+    private javax.swing.JComboBox<String> cbxJAEstado;
+    private javax.swing.JComboBox<ProveedorItem> cbxJAProveedor;
     private javax.swing.JComboBox<ProductoItem> cbxProductoInsumo;
     private javax.swing.JFrame frmALSolicitudesPendiente;
     private javax.swing.JFrame frmASSolicitar;
     private javax.swing.JFrame frmAreaSolicitante;
     private javax.swing.JFrame frmAsistenteLogistica;
-    private javax.swing.JFrame frmJASolicitudesPendientes;
+    private javax.swing.JFrame frmJASolicitudesCompra;
     private javax.swing.JFrame frmJefeAdministracion;
     private javax.swing.JFrame frmTI;
-    private javax.swing.JButton jButton1;
-    private javax.swing.JButton jButton2;
-    private javax.swing.JButton jButton3;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -1185,7 +2396,19 @@ public class frmLogin extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel25;
     private javax.swing.JLabel jLabel26;
     private javax.swing.JLabel jLabel27;
+    private javax.swing.JLabel jLabel28;
+    private javax.swing.JLabel jLabel29;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel30;
+    private javax.swing.JLabel jLabel31;
+    private javax.swing.JLabel jLabel32;
+    private javax.swing.JLabel jLabel33;
+    private javax.swing.JLabel jLabel34;
+    private javax.swing.JLabel jLabel35;
+    private javax.swing.JLabel jLabel36;
+    private javax.swing.JLabel jLabel37;
+    private javax.swing.JLabel jLabel38;
+    private javax.swing.JLabel jLabel39;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
     private javax.swing.JLabel jLabel6;
@@ -1196,7 +2419,6 @@ public class frmLogin extends javax.swing.JFrame {
     private javax.swing.JMenu jMenu10;
     private javax.swing.JMenu jMenu2;
     private javax.swing.JMenu jMenu3;
-    private javax.swing.JMenu jMenu4;
     private javax.swing.JMenu jMenu5;
     private javax.swing.JMenu jMenu6;
     private javax.swing.JMenu jMenu7;
@@ -1208,11 +2430,15 @@ public class frmLogin extends javax.swing.JFrame {
     private javax.swing.JMenuBar jMenuBar4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane10;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JScrollPane jScrollPane4;
     private javax.swing.JScrollPane jScrollPane5;
     private javax.swing.JScrollPane jScrollPane6;
+    private javax.swing.JScrollPane jScrollPane7;
+    private javax.swing.JScrollPane jScrollPane8;
+    private javax.swing.JScrollPane jScrollPane9;
     private javax.swing.JPopupMenu.Separator jSeparator1;
     private javax.swing.JPopupMenu.Separator jSeparator2;
     private javax.swing.JPopupMenu.Separator jSeparator3;
@@ -1220,17 +2446,25 @@ public class frmLogin extends javax.swing.JFrame {
     private javax.swing.JSeparator jSeparator5;
     private javax.swing.JSeparator jSeparator6;
     private javax.swing.JSeparator jSeparator7;
-    private javax.swing.JTable jTable1;
-    private javax.swing.JTable jTable3;
+    private javax.swing.JSeparator jSeparator8;
     private javax.swing.JLabel lblAreaPanel;
     private javax.swing.JMenuItem miCerrarSesion;
     private javax.swing.JMenuItem miSalir;
     private javax.swing.JSpinner sprCantidad;
     private javax.swing.JTable tbSolicitud;
+    private javax.swing.JTable tblJACotizacion;
+    private javax.swing.JTable tblJAProductosComprar;
+    private javax.swing.JTable tblJAResumenSeleccion;
+    private javax.swing.JTable tblJASolicitudes;
+    private javax.swing.JTable tblSPDetalle;
     private javax.swing.JTable tblSPSolicitudes;
+    private javax.swing.JTextArea txaJAMotivo;
     private javax.swing.JTextArea txaMotivo;
     private javax.swing.JTextArea txaSPMotivo;
     private javax.swing.JTextField txfArea;
+    private javax.swing.JTextField txfJAAreaSolicitante;
+    private javax.swing.JTextField txfJANSolicitud;
+    private javax.swing.JTextField txfJAPrecioUnitario;
     private javax.swing.JTextField txfNSolicitud;
     private javax.swing.JTextField txfPassword;
     private javax.swing.JTextField txfSPAreaSolicitante;
